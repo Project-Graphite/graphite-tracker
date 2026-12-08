@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import type { Attribution } from './catalog';
 
-export interface FooterSource extends Attribution {
+interface FooterSource extends Attribution {
   links?: Array<{ label: string; url: string }>;
 }
 

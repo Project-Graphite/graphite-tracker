@@ -8,7 +8,7 @@ export const libraryStates = ['planned', 'in_progress', 'completed', 'dropped'] 
 
 export type LibraryState = (typeof libraryStates)[number];
 
-export interface CatalogMetadata {
+interface CatalogMetadata {
   capabilities?: CatalogCapabilities;
   episodeCount?: number | null;
   seasonCount?: number | null;

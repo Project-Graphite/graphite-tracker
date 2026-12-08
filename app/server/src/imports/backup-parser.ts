@@ -6,9 +6,9 @@ const maxDecompressedBytes = 200 * 1024 * 1024;
 const maxEntries = 10_000;
 const maxTextLength = 300;
 
-export type ImportedState = 'planned' | 'in_progress' | 'completed' | 'dropped';
+type ImportedState = 'planned' | 'in_progress' | 'completed' | 'dropped';
 
-export interface BackupEntry {
+interface BackupEntry {
   kind: 'manga' | 'anime';
   title: string;
   trackerTitles: string[];

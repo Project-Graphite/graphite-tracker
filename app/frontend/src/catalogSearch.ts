@@ -4,7 +4,7 @@ import { errorMessage } from '@project-graphite/ui';
 import { apiRequest } from './api';
 import { titleHref, type CatalogCategory } from './catalog';
 
-export function sourceLink(value: string) {
+function sourceLink(value: string) {
   const candidate = /^https?:\/\//i.test(value)
     ? value
     : /^(www\.)?[\w-]+(\.[\w-]+)+\/\S+$/i.test(value)
