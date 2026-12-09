@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { ActivityKind, LibraryState, MediaCategory, Prisma } from '@prisma/client';
 import { CatalogItemsService } from '../catalog/catalog-items.service';
+import { paged } from '../pagination/paged';
 import { PrismaService } from '../prisma/prisma.service';
 import { ConnectorRegistryService } from '../sources/connector-registry.service';
 import { mediaCategories } from '../sources/source-settings.service';
@@ -78,12 +79,12 @@ export class LibraryService {
       ]),
       loadSourcePreferences(this.prisma, userId),
     ]);
-    return {
-      page: query.page,
-      totalPages: Math.max(1, Math.ceil(total / pageSize)),
-      totalResults: total,
-      results: entries.map((entry) => this.present(entry, preferences)),
-    };
+    return paged(
+      query.page,
+      pageSize,
+      total,
+      entries.map((entry) => this.present(entry, preferences)),
+    );
   }
 
   lookup(userId: string, refs: string) {
