@@ -22,6 +22,7 @@ import { join } from 'node:path';
 import { Worker } from 'node:worker_threads';
 import { CatalogItemsService } from '../catalog/catalog-items.service';
 import { LibraryService } from '../library/library.service';
+import { paged } from '../pagination/paged';
 import { PrismaService } from '../prisma/prisma.service';
 import { SiteSettingsService } from '../site/site-settings.service';
 import { withLowPriority } from '../sources/connector-http.service';
@@ -192,11 +193,11 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
       return option ? [{ source: option.item.source, externalId: option.item.externalId }] : [];
     });
     const existing = await this.library.bySources(userId, chosen);
-    return {
+    return paged(
       page,
-      totalPages: Math.max(1, Math.ceil(total / candidatePageSize)),
-      totalResults: total,
-      results: candidates.map((candidate) => {
+      candidatePageSize,
+      total,
+      candidates.map((candidate) => {
         const option = this.chosenOption(candidate);
         return {
           id: candidate.id,
@@ -232,7 +233,7 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
             null,
         };
       }),
-    };
+    );
   }
 
   async decide(
