@@ -1,31 +1,64 @@
 # Configuration
 
-Settings are environment variables. `.env.example` lists the ones used locally; values are not repeated here.
+Configuration of Graphite Tracker is a set of environment variables read by the server, plus a few values fixed in code.
 
-## Variables
+`.env.example` lists the variables used locally. Values are not repeated here. `compose.yaml` passes them to the `server` service.
 
-| Variable | Purpose |
-| :--- | :--- |
-| `AUTH_ACCESS_TOKEN_SECRET` | Signs access tokens. Required in production. |
-| `DATABASE_URL`, `REDIS_URL` | PostgreSQL and Redis connections. |
-| `APP_URL`, `AUTH_TRUSTED_ORIGINS` | Public address of the app and the origins trusted for sign-in. |
-| `EMAIL_HOST`, `EMAIL_PORT`, `DEFAULT_FROM_EMAIL` | Outgoing mail. `EMAIL_PORT` defaults to `587` in production. |
-| `EMAIL_HOST_USER`, `EMAIL_HOST_PASSWORD` | Optional SMTP sign-in. |
-| `TMDB_READ_ACCESS_TOKEN` | TMDB access for movies, television and TMDB anime. |
-| `GAME_SOURCE` | `igdb` (default) or `rawg`. Any other value stops the server at start. |
-| `IGDB_CLIENT_ID`, `IGDB_CLIENT_SECRET` | IGDB credentials. |
-| `RAWG_API_KEY` | RAWG key. |
-| `DISABLED_SOURCES` | Comma-separated source keys to switch off: `tmdb`, `mangadex`, `igdb`, `rawg`, plus `anilist` and `mangaupdates`. |
+## Environment variables
+
+| Variable | Type | Default | Description |
+| :--- | :--- | :--- | :--- |
+| `AUTH_ACCESS_TOKEN_SECRET` | string | None (required) | Signs access tokens and unsubscribe tokens. The server does not start without it. `compose.yaml` supplies a local fallback value. |
+| `AUTH_TRUSTED_ORIGINS` | comma-separated list | Empty | Origins allowed by CORS (with credentials) and accepted on `refresh`, `logout` and password change requests. |
+| `DATABASE_URL` | connection string | None (required) | PostgreSQL connection used by Prisma. |
+| `REDIS_URL` | connection string | `redis://localhost:6379` | Redis connection for the connector cache and rate limits. |
+| `APP_URL` | URL | None (required for mail) | Public address of the app. Links in emails are built from it. |
+| `PORT` | number | `3000` | Port the server listens on, on `0.0.0.0`. |
+| `NODE_ENV` | string | Unset | When `production`, the refresh cookie is sent with the `secure` flag. |
+| `EMAIL_HOST` | string | Unset | SMTP host. When unset, email is not configured and digests are not sent. |
+| `EMAIL_PORT` | number | `587` | SMTP port. `compose.yaml` sets `1025` for Mailpit. |
+| `DEFAULT_FROM_EMAIL` | string | None (required for mail) | Sender address of outgoing email. |
+| `EMAIL_HOST_USER` | string | Unset | Optional SMTP user. SMTP authentication is used only when it is set. |
+| `EMAIL_HOST_PASSWORD` | string | Unset | Optional SMTP password, paired with `EMAIL_HOST_USER`. |
+| `TMDB_READ_ACCESS_TOKEN` | string | Unset | TMDB read access token. Without it TMDB requests fail with `TMDB is not configured`. |
+| `GAME_SOURCE` | `igdb` or `rawg` | `igdb` | Selects the games connector. Any other value stops the server at start. |
+| `IGDB_CLIENT_ID`, `IGDB_CLIENT_SECRET` | string | Unset | IGDB credentials. The IGDB connector is enabled only when both are set and `GAME_SOURCE` is `igdb`. |
+| `RAWG_API_KEY` | string | Unset | RAWG key. The RAWG connector is enabled only when it is set and `GAME_SOURCE` is `rawg`. |
+| `DISABLED_SOURCES` | comma-separated list | Empty | Source keys to switch off: `anilist`, `tmdb`, `mangaupdates`, `mangadex`, `igdb`, `rawg`. |
+| `VITE_API_ORIGIN` | URL | `http://localhost:3000` | Frontend development server only. Origin the Vite proxy forwards `/api` to. |
 
 ## Sources per category
 
-| Category | Connectors |
+| Category | Connectors | Key needed |
+| :--- | :--- | :--- |
+| `movie`, `tv` | TMDB | `TMDB_READ_ACCESS_TOKEN` |
+| `anime` | AniList, TMDB | None for AniList |
+| `manga`, `manhwa` | MangaUpdates, MangaDex | None |
+| `game` | IGDB or RAWG, selected by `GAME_SOURCE` | IGDB credentials or `RAWG_API_KEY` |
+
+For a category, the first enabled connector in this order is the default: AniList, TMDB, MangaUpdates, MangaDex, IGDB, RAWG. The system manager can choose a site default per category, and readers can set global or per-category preferences in Settings, Sources. See [Catalogue and sources](features/catalogue.md).
+
+## Values fixed in code
+
+| Setting | Value |
 | :--- | :--- |
-| Movies, TV | TMDB |
-| Anime | AniList, TMDB |
-| Manga, manhwa | MangaUpdates, MangaDex |
-| Games | IGDB or RAWG, chosen by `GAME_SOURCE` |
+| Access token lifetime | 15 minutes |
+| Refresh session lifetime | 30 days |
+| Email verification and email change link lifetime | 24 hours |
+| Password reset link lifetime | 1 hour |
+| Password length | 12 to 128 characters |
+| Handle | 3 to 32 characters: letters, numbers, `-` and `_`, starting and ending with a letter or number |
+| Backup upload limit | 50 MiB |
+| Scheduler interval | 15 minutes |
 
-For each category the first enabled connector in this order is the default: AniList, TMDB, MangaUpdates, MangaDex, IGDB, RAWG. Readers can choose global or per-category preferences in Settings, Sources.
+Rate limits are listed in the [HTTP API reference](reference/http-api.md#rate-limits).
 
-See also [Architecture](architecture.md).
+## Files
+
+| Path | Purpose |
+| :--- | :--- |
+| `.env` | Local environment file created from `.env.example`. Ignored by git. |
+| `compose.yaml` | Local services, ports and environment. |
+| `app/server/prisma/schema.prisma` | Database schema. |
+| `app/server/prisma/migrations/` | Committed migrations. |
+| `graphite-tracker-imports` under the operating system temporary directory | Temporary storage of uploaded backup files. |
