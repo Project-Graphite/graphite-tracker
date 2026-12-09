@@ -9,32 +9,32 @@ import {
   UiProvider,
   type UiLinkProps,
 } from '@project-graphite/ui';
-import { useAuth } from './auth';
-import { catalogSections, discoverCategories } from './catalog';
-import { Shell } from './components/Shell';
-import { PosterGridSkeleton } from './components/Skeleton';
-import { AccountSettingsPage } from './pages/AccountSettingsPage';
-import { AdminPage } from './pages/AdminPage';
-import { DiscoverPage } from './pages/DiscoverPage';
-import { HomePage } from './pages/HomePage';
-import { ImportBatchPage } from './pages/ImportBatchPage';
-import { ImportPage } from './pages/ImportPage';
-import { CreditsPage, PrivacyPage, TermsPage } from './pages/LegalPages';
-import { LibraryPage } from './pages/LibraryPage';
-import { LoginPage } from './pages/LoginPage';
-import { NotFoundPage } from './pages/NotFoundPage';
-import { NotificationSettingsPage } from './pages/NotificationSettingsPage';
-import { NotificationsPage } from './pages/NotificationsPage';
-import { ForgotPasswordPage, ResetPasswordPage } from './pages/PasswordPages';
-import { ProfilePage } from './pages/ProfilePage';
-import { RegisterPage } from './pages/RegisterPage';
-import { SearchPage } from './pages/SearchPage';
-import { ProfileSettingsPage, SettingsLayout } from './pages/SettingsPage';
-import { SourcesPage } from './pages/SourcesPage';
-import { TitleDetailsPage } from './pages/TitleDetailsPage';
-import { TrackGamesPage } from './pages/TrackGamesPage';
-import { UnsubscribePage } from './pages/UnsubscribePage';
-import { VerifyPage } from './pages/VerifyPage';
+import { useAuth } from './shared/auth';
+import { catalogSections, discoverCategories } from './modules/catalog/catalog';
+import { Shell } from './layout/Shell';
+import { PosterGridSkeleton } from './shared/components/Skeleton';
+import { AccountSettingsPage } from './modules/account/pages/AccountSettingsPage';
+import { AdminPage } from './modules/admin/pages/AdminPage';
+import { DiscoverPage } from './modules/catalog/pages/DiscoverPage';
+import { HomePage } from './modules/catalog/pages/HomePage';
+import { ImportBatchPage } from './modules/imports/pages/ImportBatchPage';
+import { ImportPage } from './modules/imports/pages/ImportPage';
+import { CreditsPage, PrivacyPage, TermsPage } from './modules/legal/pages/LegalPages';
+import { LibraryPage } from './modules/library/pages/LibraryPage';
+import { LoginPage } from './modules/account/pages/LoginPage';
+import { NotFoundPage } from './layout/NotFoundPage';
+import { NotificationSettingsPage } from './modules/notifications/pages/NotificationSettingsPage';
+import { NotificationsPage } from './modules/notifications/pages/NotificationsPage';
+import { ForgotPasswordPage, ResetPasswordPage } from './modules/account/pages/PasswordPages';
+import { ProfilePage } from './modules/profile/pages/ProfilePage';
+import { RegisterPage } from './modules/account/pages/RegisterPage';
+import { SearchPage } from './modules/catalog/pages/SearchPage';
+import { ProfileSettingsPage, SettingsLayout } from './modules/profile/pages/SettingsPage';
+import { SourcesPage } from './modules/sources/pages/SourcesPage';
+import { TitleDetailsPage } from './modules/catalog/pages/TitleDetailsPage';
+import { TrackGamesPage } from './modules/library/pages/TrackGamesPage';
+import { UnsubscribePage } from './modules/notifications/pages/UnsubscribePage';
+import { VerifyPage } from './modules/account/pages/VerifyPage';
 
 const listPage = (
   <PageSkeleton label="Loading your session">

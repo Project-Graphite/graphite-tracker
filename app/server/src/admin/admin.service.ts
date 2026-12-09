@@ -15,6 +15,7 @@ import {
   catalogItemSummary,
   catalogItemSummaryInclude,
 } from '../catalog/catalog-item-summary';
+import { paged } from '../pagination/paged';
 import { PrismaService } from '../prisma/prisma.service';
 
 const pageSize = 20;
@@ -28,15 +29,6 @@ const moderatedReviewInclude = Prisma.validator<Prisma.ReviewInclude>()({
   catalogItem: { include: catalogItemSummaryInclude },
   _count: { select: { reports: { where: { resolution: null } } } },
 });
-
-function paged<T>(page: number, total: number, results: T[]) {
-  return {
-    page,
-    totalPages: Math.max(1, Math.ceil(total / pageSize)),
-    totalResults: total,
-    results,
-  };
-}
 
 function presentReview(
   review: Prisma.ReviewGetPayload<{ include: typeof moderatedReviewInclude }>,
@@ -80,6 +72,7 @@ export class AdminService {
     ]);
     return paged(
       page,
+      pageSize,
       total,
       reports.map((report) => ({
         id: report.id,
@@ -131,7 +124,7 @@ export class AdminService {
         take: pageSize,
       }),
     ]);
-    return paged(page, total, reviews.map(presentReview));
+    return paged(page, pageSize, total, reviews.map(presentReview));
   }
 
   async setReviewHidden(moderatorId: string, id: string, hidden: boolean) {
@@ -184,6 +177,7 @@ export class AdminService {
     ]);
     return paged(
       page,
+      pageSize,
       total,
       users.map((user) => ({ ...user, role: user.role.toLowerCase() })),
     );
@@ -207,6 +201,7 @@ export class AdminService {
     ]);
     return paged(
       page,
+      pageSize,
       total,
       events.map((event) => ({
         id: event.id,

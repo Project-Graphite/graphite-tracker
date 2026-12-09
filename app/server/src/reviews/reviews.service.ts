@@ -14,6 +14,7 @@ import {
   ReviewVisibility,
 } from '@prisma/client';
 import type { AuthenticatedUser } from '../auth/auth.types';
+import { paged } from '../pagination/paged';
 import { PrismaService } from '../prisma/prisma.service';
 import { SaveReviewDto } from './dto/review.dto';
 
@@ -95,10 +96,7 @@ export class ReviewsService {
           rating._avg.rating === null ? null : Math.round(rating._avg.rating * 10) / 10,
         count: rating._count.rating,
       },
-      page,
-      totalPages: Math.max(1, Math.ceil(total / pageSize)),
-      totalResults: total,
-      results: reviews.map(presentPublicReview),
+      ...paged(page, pageSize, total, reviews.map(presentPublicReview)),
     };
   }
 
