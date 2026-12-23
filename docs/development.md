@@ -8,6 +8,7 @@
 | `app/server/` | NestJS API, Prisma schema and migrations |
 | `app/Dockerfile` | Development and production image targets |
 | `compose.yaml` | Local development: hot-reload services, ports and Mailpit |
+| `compose.prod.yaml` | Production stack for hosting a copy, described in the [README](../README.md#host-it-yourself) |
 
 ## Checks
 

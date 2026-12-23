@@ -27,6 +27,6 @@ The server applies the committed database migrations before it starts.
 
 ## Create an account
 
-Register on `/register`. Local `compose.yaml` delivers every email to Mailpit, so open the verification link from there, then sign in. Replace the default local authentication secret before using the application outside a local machine.
+Register on `/register`. Local `compose.yaml` delivers every email to Mailpit, so open the verification link from there, then sign in. This stack is for development only. To run the application for other people, follow [Host it yourself](../README.md#host-it-yourself).
 
 Next: [Configuration](configuration.md).
