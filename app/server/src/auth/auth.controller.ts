@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  Get,
   HttpCode,
   Post,
   Req,
@@ -28,6 +29,11 @@ export class AuthController {
     private readonly auth: AuthService,
     private readonly config: ConfigService,
   ) {}
+
+  @Get('sign-up')
+  async signUp() {
+    return { mode: await this.auth.signUpMode() };
+  }
 
   @Post('register')
   @RateLimit('register', 5, 3_600)
