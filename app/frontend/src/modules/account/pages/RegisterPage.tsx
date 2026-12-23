@@ -4,11 +4,13 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { Button, errorMessage, TextField } from '@project-graphite/ui';
 import { useAuth } from '../../../shared/auth';
+import { useSignUpMode } from '../../../shared/site';
 import { ResendVerification } from '../components/ResendVerification';
 import { atLeast, atMost, emailAddress, password, required, useFormErrors } from '../../../shared/validation';
 
 export function RegisterPage() {
   const auth = useAuth();
+  const signUp = useSignUpMode();
   const form = useFormErrors();
   const [error, setError] = useState('');
   const [createdEmail, setCreatedEmail] = useState('');
@@ -67,10 +69,26 @@ export function RegisterPage() {
     );
   }
 
+  if (signUp === 'closed') {
+    return (
+      <section className="form-panel page-enter">
+        <p className="eyebrow">Start a library</p>
+        <h1 className="page-title">Sign-up is closed</h1>
+        <p className="mt-5 text-muted">This site is not taking new accounts.</p>
+        <p className="mt-6 text-sm text-muted">
+          Already registered? <MuiLink component={Link} to="/login" underline="always">Sign in</MuiLink>
+        </p>
+      </section>
+    );
+  }
+
   return (
     <section className="form-panel page-enter">
       <p className="eyebrow">Start a library</p>
       <h1 className="page-title">Create your account</h1>
+      {signUp === 'invite' && (
+        <p className="mt-5 text-muted">Sign-up is by invitation. Use the email address that was invited.</p>
+      )}
       <form className="mt-8 grid gap-5" noValidate onSubmit={submit}>
         <TextField autoComplete="name" label="Display name" maxLength={80} {...form.field('displayName')} />
         <TextField

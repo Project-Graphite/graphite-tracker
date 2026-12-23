@@ -14,6 +14,7 @@ import {
 } from '@project-graphite/ui';
 import { onOutage } from '../shared/api';
 import { useAuth } from '../shared/auth';
+import { useSignUpMode } from '../shared/site';
 import { FooterSourceProvider, useCurrentFooterSource } from '../shared/footerSource';
 import { InboxProvider } from '../modules/notifications/inbox';
 import { AccountMenu } from '../modules/account/components/AccountMenu';
@@ -88,6 +89,7 @@ function GraphiteMark() {
 
 export function Shell() {
   const auth = useAuth();
+  const signUp = useSignUpMode();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [error, setError] = useState('');
@@ -151,9 +153,11 @@ export function Shell() {
                   <NavLink className={(state) => `${navClass(state)} mono-sm px-2`} to="/login">
                     sign in
                   </NavLink>
-                  <Button className="hidden sm:inline-flex" href="/register" size="small" variant="primary">
-                    Create account
-                  </Button>
+                  {signUp !== 'closed' && (
+                    <Button className="hidden sm:inline-flex" href="/register" size="small" variant="primary">
+                      Create account
+                    </Button>
+                  )}
                 </>
               )
             }

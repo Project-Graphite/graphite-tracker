@@ -9,3 +9,7 @@ export interface SiteSettings {
 export function useSiteSettings() {
   return useResource<SiteSettings>('/site');
 }
+
+export function useSignUpMode() {
+  return useResource<{ mode: 'open' | 'invite' | 'closed' }>('/auth/sign-up').data?.mode;
+}

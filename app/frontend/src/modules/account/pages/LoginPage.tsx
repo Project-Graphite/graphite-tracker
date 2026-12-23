@@ -4,6 +4,7 @@ import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router';
 import { Button, errorMessage, TextField } from '@project-graphite/ui';
 import { useAuth } from '../../../shared/auth';
+import { useSignUpMode } from '../../../shared/site';
 import { ResendVerification } from '../components/ResendVerification';
 import { emailAddress, required, useFormErrors } from '../../../shared/validation';
 
@@ -11,6 +12,7 @@ const unverified = 'Verify your email before signing in';
 
 export function LoginPage() {
   const auth = useAuth();
+  const signUp = useSignUpMode();
   const form = useFormErrors();
   const [error, setError] = useState('');
   const [email, setEmail] = useState('');
@@ -55,9 +57,11 @@ export function LoginPage() {
       <p className="mt-6 text-sm text-muted">
         <MuiLink component={Link} to="/forgot-password" underline="always">Forgot your password?</MuiLink>
       </p>
-      <p className="mt-2 text-sm text-muted">
-        New here? <MuiLink component={Link} to="/register" underline="always">Create an account</MuiLink>
-      </p>
+      {signUp !== 'closed' && (
+        <p className="mt-2 text-sm text-muted">
+          New here? <MuiLink component={Link} to="/register" underline="always">Create an account</MuiLink>
+        </p>
+      )}
     </section>
   );
 }

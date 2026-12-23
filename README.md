@@ -68,6 +68,33 @@ docker compose exec server npm run system-manager:grant --workspace server -- yo
 
 Add `--transfer` to hand the role over.
 
+## Host it yourself
+
+`compose.prod.yaml` builds the production image and runs it with PostgreSQL and Redis. You need Docker with Compose, an SMTP server, and a reverse proxy that serves your address over HTTPS and forwards to `127.0.0.1:3000`.
+
+```sh
+cp .env.production.example .env.production   # then fill it in
+docker compose --env-file .env.production -f compose.prod.yaml up -d --build
+```
+
+Compose refuses to start until `APP_URL`, `POSTGRES_PASSWORD`, `AUTH_ACCESS_TOKEN_SECRET`, `EMAIL_HOST` and `DEFAULT_FROM_EMAIL` are set. Generate the two secrets with `openssl rand -hex 32`; the database password goes into a connection URL, so keep it to letters and numbers. PostgreSQL stores that password the first time it starts, so changing it later needs an `ALTER USER` too.
+
+Create and verify your own account first, then appoint yourself system manager:
+
+```sh
+docker compose --env-file .env.production -f compose.prod.yaml exec app npm run system-manager:grant --workspace server -- you@example.com
+```
+
+`SIGNUP_MODE` says who else may register:
+
+| Mode | New accounts |
+| :--- | :--- |
+| `open` (default) | Anyone |
+| `invite` | Only the addresses in `INVITED_EMAILS` |
+| `closed` | None |
+
+Until one account has been verified, sign-up is open in every mode, so make yours before you share the address. After changing `.env.production`, run the `up` command again. To update, pull the new code and run it too; database migrations apply at start.
+
 ## Project layout
 
 | Path | What is in it |
@@ -75,5 +102,6 @@ Add `--transfer` to hand the role over.
 | `app/frontend/` | React browser app |
 | `app/server/` | NestJS API, Prisma schema and migrations |
 | `compose.yaml` | Local stack with Postgres, Redis and Mailpit |
+| `compose.prod.yaml` | Production stack for your own copy |
 
 Movie, TV and anime data comes from [TMDB](https://www.themoviedb.org/); this product uses the TMDB API but is not endorsed or certified by TMDB. Part of [Project Graphite](https://project-graphite.com). Licensed under [MIT](LICENSE).

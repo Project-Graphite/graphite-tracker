@@ -1,12 +1,15 @@
 # Configuration
 
-Settings are environment variables. `.env.example` lists the ones used locally; values are not repeated here.
+Settings are environment variables. `.env.example` lists the ones used locally and `.env.production.example` the ones `compose.prod.yaml` reads; values are not repeated here.
 
 ## Variables
 
 | Variable | Purpose |
 | :--- | :--- |
 | `AUTH_ACCESS_TOKEN_SECRET` | Signs access tokens. Required in production. |
+| `SIGNUP_MODE` | `open` (default), `invite` or `closed`. Any other value stops the server at start. Sign-up stays open until one account has been verified. |
+| `INVITED_EMAILS` | Comma-separated addresses that may register while `SIGNUP_MODE` is `invite`. |
+| `POSTGRES_PASSWORD`, `WEB_PORT` | Read by `compose.prod.yaml` only: the database password and the local port, `3000` by default. |
 | `DATABASE_URL`, `REDIS_URL` | PostgreSQL and Redis connections. |
 | `APP_URL`, `AUTH_TRUSTED_ORIGINS` | Public address of the app and the origins trusted for sign-in. |
 | `EMAIL_HOST`, `EMAIL_PORT`, `DEFAULT_FROM_EMAIL` | Outgoing mail. `EMAIL_PORT` defaults to `587` in production. |

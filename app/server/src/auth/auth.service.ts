@@ -28,6 +28,7 @@ const tokenLifetimesMs: Record<TokenPurpose, number> = {
 };
 
 const accountTokens = [TokenPurpose.CHANGE_EMAIL, TokenPurpose.RESET_PASSWORD];
+const signUpModes = ['open', 'invite', 'closed'] as const;
 
 function alreadyRegistered(error: unknown) {
   return error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002'
@@ -42,6 +43,8 @@ function emailUnavailable() {
 @Injectable()
 export class AuthService {
   private readonly logger = new Logger(AuthService.name);
+  private readonly configuredSignUp: (typeof signUpModes)[number];
+  private readonly invitedEmails: Set<string>;
 
   constructor(
     private readonly prisma: PrismaService,
@@ -49,9 +52,38 @@ export class AuthService {
     private readonly config: ConfigService,
     private readonly mail: MailService,
     private readonly site: SiteSettingsService,
-  ) {}
+  ) {
+    const configured = (config.get<string>('SIGNUP_MODE') || 'open').trim().toLowerCase();
+    const mode = signUpModes.find((candidate) => candidate === configured);
+    if (!mode) {
+      throw new Error('SIGNUP_MODE must be open, invite or closed');
+    }
+    this.configuredSignUp = mode;
+    this.invitedEmails = new Set(
+      (config.get<string>('INVITED_EMAILS') ?? '')
+        .split(',')
+        .map((email) => email.trim().toLowerCase()),
+    );
+  }
+
+  async signUpMode() {
+    if (
+      this.configuredSignUp === 'open' ||
+      (await this.prisma.user.count({ where: { verifiedAt: { not: null } } })) === 0
+    ) {
+      return 'open';
+    }
+    return this.configuredSignUp;
+  }
 
   async register(input: RegisterDto) {
+    const signUp = await this.signUpMode();
+    if (signUp === 'closed') {
+      throw new ForbiddenException('Sign-up is closed');
+    }
+    if (signUp === 'invite' && !this.invitedEmails.has(input.email)) {
+      throw new ForbiddenException('Sign-up is by invitation. Use the email address that was invited.');
+    }
     const passwordHash = await this.hashPassword(input.password);
     try {
       return await this.prisma.$transaction(
