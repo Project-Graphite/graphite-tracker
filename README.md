@@ -1,8 +1,23 @@
-![Graphite Tracker home page](.images/home.png)
+<p align="center"><img src=".images/icon.png" width="96" alt="Graphite Tracker"></p>
 
-# Graphite Tracker
+<h1 align="center">Graphite Tracker</h1>
 
-One library for what you watch, read and play: movies, TV, anime, manga, manhwa and games. Live at https://graphite-tracker.project-graphite.com.
+<p align="center">One library for what you watch, read and play.<br>Live at <a href="https://graphite-tracker.project-graphite.com">graphite-tracker.project-graphite.com</a>.</p>
+
+<p align="center">
+  <img src=".images/home.png" width="900" alt="The Graphite Tracker home page, with one search box for every medium and a row of recent movies">
+</p>
+
+It began as a placeholder, a page that existed only to prove that our pipeline could deploy something. Then I gave it a
+job: everything I watch, read and play, in one list.
+
+I thought the hard part would be the code. It was the data. I asked one source for popular TV and got talk shows and the
+news. I added an adult filter and it hid Dandadan. In the end I measured what each source really returns, category by
+category, before trusting any of them.
+
+The honest ending is that I don't really use it. But I built it, it's live, and I plan to go back to it. The longer
+version is in [Graphite Story](https://project-graphite.com/amr/blog/graphite-story), and the details are in
+[the docs](docs/README.md).
 
 ## What it does
 
