@@ -38,6 +38,7 @@ Authentication values in the tables below:
 
 | Method | Path | Auth | Description |
 | :--- | :--- | :--- | :--- |
+| `GET` | `/auth/sign-up` | None | Who may register now: `mode` is `open`, `invite` or `closed`. |
 | `POST` | `/auth/register` | None | Creates an account and sends a verification email. |
 | `POST` | `/auth/verify-email` | None | Verifies an email address from a token. |
 | `POST` | `/auth/resend-verification` | None | Sends a new verification email. Returns `204`. |

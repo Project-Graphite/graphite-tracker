@@ -2,7 +2,7 @@
 
 Configuration of Graphite Tracker is a set of environment variables read by the server, plus a few values fixed in code.
 
-`.env.example` lists the variables used locally. Values are not repeated here. `compose.yaml` passes them to the `server` service.
+`.env.example` lists the variables used locally, which `compose.yaml` passes to the `server` service. `.env.production.example` lists the ones `compose.prod.yaml` reads. Values are not repeated here.
 
 ## Environment variables
 
@@ -10,6 +10,8 @@ Configuration of Graphite Tracker is a set of environment variables read by the 
 | :--- | :--- | :--- | :--- |
 | `AUTH_ACCESS_TOKEN_SECRET` | string | None (required) | Signs access tokens and unsubscribe tokens. The server does not start without it. `compose.yaml` supplies a local fallback value. |
 | `AUTH_TRUSTED_ORIGINS` | comma-separated list | Empty | Origins allowed by CORS (with credentials) and accepted on `refresh`, `logout` and password change requests. |
+| `SIGNUP_MODE` | `open`, `invite` or `closed` | `open` | Who may register. Any other value stops the server at start. Sign-up stays open until one account has been verified. |
+| `INVITED_EMAILS` | comma-separated list | Empty | Addresses that may register while `SIGNUP_MODE` is `invite`. |
 | `DATABASE_URL` | connection string | None (required) | PostgreSQL connection used by Prisma. |
 | `REDIS_URL` | connection string | `redis://localhost:6379` | Redis connection for the connector cache and rate limits. |
 | `APP_URL` | URL | None (required for mail) | Public address of the app. Links in emails are built from it. |
@@ -25,6 +27,8 @@ Configuration of Graphite Tracker is a set of environment variables read by the 
 | `IGDB_CLIENT_ID`, `IGDB_CLIENT_SECRET` | string | Unset | IGDB credentials. The IGDB connector is enabled only when both are set and `GAME_SOURCE` is `igdb`. |
 | `RAWG_API_KEY` | string | Unset | RAWG key. The RAWG connector is enabled only when it is set and `GAME_SOURCE` is `rawg`. |
 | `DISABLED_SOURCES` | comma-separated list | Empty | Source keys to switch off: `anilist`, `tmdb`, `mangaupdates`, `mangadex`, `igdb`, `rawg`. |
+| `POSTGRES_PASSWORD` | string | None (required) | `compose.prod.yaml` only. Password of its database. |
+| `WEB_PORT` | number | `3000` | `compose.prod.yaml` only. Local port the reverse proxy forwards to. |
 | `VITE_API_ORIGIN` | URL | `http://localhost:3000` | Frontend development server only. Origin the Vite proxy forwards `/api` to. |
 
 ## Sources per category
@@ -58,7 +62,9 @@ Rate limits are listed in the [HTTP API reference](reference/http-api.md#rate-li
 | Path | Purpose |
 | :--- | :--- |
 | `.env` | Local environment file created from `.env.example`. Ignored by git. |
+| `.env.production` | Environment file for your own copy, created from `.env.production.example`. Ignored by git. |
 | `compose.yaml` | Local services, ports and environment. |
+| `compose.prod.yaml` | Production stack for your own copy. |
 | `app/server/prisma/schema.prisma` | Database schema. |
 | `app/server/prisma/migrations/` | Committed migrations. |
 | `graphite-tracker-imports` under the operating system temporary directory | Temporary storage of uploaded backup files. |

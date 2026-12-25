@@ -13,6 +13,7 @@ Development of Graphite Tracker uses an npm workspace in `app/` with a NestJS se
 | `app/server/test/` | Vitest specs and fixtures |
 | `app/Dockerfile` | `development` and `server` (production) image targets |
 | `compose.yaml` | Local stack: server, frontend, Mailpit, PostgreSQL and Redis |
+| `compose.prod.yaml` | Production stack for hosting a copy, described in the [README](../README.md#host-it-yourself) |
 | `.github/workflows/` | `pr.yml` and `main.yml` |
 | `docs/` | This documentation |
 

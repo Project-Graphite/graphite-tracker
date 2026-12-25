@@ -14,6 +14,8 @@ Accounts identify readers by email and handle. Each account has one of three rol
 | Change email | `POST /me/email` with `email` and `password`. A link to the new address expires after 24 hours. |
 | Sign out | `POST /auth/logout`. |
 
+`SIGNUP_MODE` decides who may register: anyone (`open`), only the addresses in `INVITED_EMAILS` (`invite`) or nobody (`closed`). Until one account has been verified, sign-up is open in every mode. See [Configuration](../configuration.md).
+
 Handles are 3 to 32 characters, use lowercase letters, numbers, `-` and `_`, and start and end with a letter or number. Display names are 1 to 80 characters. Passwords are 12 to 128 characters. Email addresses are trimmed and lower-cased.
 
 ## Sessions

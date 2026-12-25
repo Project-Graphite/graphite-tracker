@@ -59,7 +59,7 @@ Installation starts the local Graphite Tracker stack (API, frontend, PostgreSQL,
 3. Open Mailpit at `http://localhost:4025`. The local `compose.yaml` delivers every email there. Open the verification link, then sign in.
 
 > [!IMPORTANT]
-> `compose.yaml` falls back to a built-in `AUTH_ACCESS_TOKEN_SECRET` when the variable is unset. Set a new secret before using the application outside a local machine.
+> `compose.yaml` falls back to a built-in `AUTH_ACCESS_TOKEN_SECRET` when the variable is unset. This stack is for development only. To run the application for other people, follow [Host it yourself](../README.md#host-it-yourself).
 
 ## Appoint the system manager
 

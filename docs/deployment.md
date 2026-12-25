@@ -17,6 +17,8 @@ Deployment of Graphite Tracker is a single Node image that serves the built Reac
 
 The `development` target is used by `compose.yaml` and contains the full source tree with hot reload.
 
+`compose.prod.yaml` builds the `server` target and runs it with PostgreSQL and Redis. [Host it yourself](../README.md#host-it-yourself) has the steps.
+
 ## Runtime requirements
 
 | Dependency | Requirement |
