@@ -7,6 +7,7 @@ import { looksAdult } from '../adult-content';
 import { ConnectorCacheService } from '../connector-cache.service';
 import { ConnectorHttpService } from '../connector-http.service';
 import { creditGroups } from '../credits';
+import { plainSynopsis } from '../plain-synopsis';
 import { today } from '../release-signals';
 import {
   CatalogCandidate,
@@ -285,7 +286,7 @@ export class MangaDexService {
       .filter((alternate, index, alternates) =>
         Boolean(alternate && alternate !== title && alternates.indexOf(alternate) === index),
       );
-    const synopsis = this.localized(manga.attributes.description);
+    const description = this.localized(manga.attributes.description);
     const genres = manga.attributes.tags
       .map((tag) => this.localized(tag.attributes.name))
       .filter(Boolean);
@@ -296,7 +297,7 @@ export class MangaDexService {
       title,
       originalTitle: title,
       alternateTitles,
-      synopsis,
+      synopsis: plainSynopsis(description),
       posterUrl: cover
         ? `https://uploads.mangadex.org/covers/${manga.id}/${cover}.256.jpg`
         : null,
@@ -312,7 +313,7 @@ export class MangaDexService {
       adult:
         !safeContentRatings.includes(manga.attributes.contentRating) ||
         genres.some((genre) => adultTags.includes(genre)) ||
-        looksAdult([title, ...alternateTitles], synopsis, []),
+        looksAdult([title, ...alternateTitles], description, []),
       lgbtq: genres.some((genre) => lgbtqTags.includes(genre)),
       chapterCount: manga.attributes.lastChapter
         ? Number(manga.attributes.lastChapter) || null

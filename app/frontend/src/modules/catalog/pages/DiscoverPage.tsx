@@ -197,7 +197,7 @@ export function DiscoverPage({
     <div className="page-enter">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div className="min-w-0">
-          <p className="eyebrow">Unified catalogue</p>
+          <p className="eyebrow">Every medium</p>
           <h1 className="page-title">Discover {categoryLabels[category]}</h1>
         </div>
         <form

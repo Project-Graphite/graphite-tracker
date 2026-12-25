@@ -3,6 +3,7 @@ import { looksAdult } from '../adult-content';
 import { ConnectorCacheService } from '../connector-cache.service';
 import { ConnectorHttpService } from '../connector-http.service';
 import { creditGroups } from '../credits';
+import { plainSynopsis } from '../plain-synopsis';
 import { today } from '../release-signals';
 import {
   CatalogCandidate,
@@ -203,7 +204,7 @@ export class MangaUpdatesService {
     const alternateTitles = [...new Set(alternates)].filter(
       (alternate) => alternate && alternate !== series.title,
     );
-    const synopsis = series.description ?? '';
+    const synopsis = plainSynopsis(series.description ?? '');
     const year = series.year?.match(/^\d{4}/)?.[0];
     return {
       source: 'mangaupdates',
@@ -227,7 +228,7 @@ export class MangaUpdatesService {
         genres.some((genre) => adultGenres.includes(genre)) ||
         (genres.some((genre) => genre === 'Ecchi' || genre === 'Harem') &&
           series.rating_votes < 400) ||
-        looksAdult([series.title, ...alternateTitles], synopsis, []),
+        looksAdult([series.title, ...alternateTitles], series.description ?? '', []),
       lgbtq: genres.some((genre) => lgbtqGenres.includes(genre)),
       chapterCount: series.latest_chapter || null,
       volumeCount: Number(series.status?.match(/(\d+) Volumes?/)?.[1]) || null,

@@ -18,7 +18,7 @@ export function VerifyPage() {
     setError('');
     if (
       !form.check(event.currentTarget, {
-        token: [required('Paste the token from the email, or open the link it contains.')],
+        token: [required('Paste the code from the email link, or open the link itself.')],
       })
     ) {
       return;
@@ -56,7 +56,7 @@ export function VerifyPage() {
       <form className="mt-8 grid gap-5" noValidate onSubmit={submit}>
         <TextField
           defaultValue={parameters.get('token') ?? ''}
-          label="Verification token"
+          label="Code from your email link"
           spellCheck={false}
           {...form.field('token')}
         />

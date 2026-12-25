@@ -128,7 +128,7 @@ export class AuthService {
       record.purpose === TokenPurpose.RESET_PASSWORD ||
       record.expiresAt <= new Date()
     ) {
-      throw new UnauthorizedException('Verification token is invalid or expired');
+      throw new UnauthorizedException('This link has expired or was already used. Sign in to get a new one.');
     }
     try {
       await this.prisma.$transaction([
@@ -160,7 +160,7 @@ export class AuthService {
       throw new UnauthorizedException('Verify your email before signing in');
     }
     if (!user.isActive) {
-      throw new UnauthorizedException('Account is inactive');
+      throw new UnauthorizedException('This account was deactivated. Contact an administrator.');
     }
     return this.issueSession(user);
   }

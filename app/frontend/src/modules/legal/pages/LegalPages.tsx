@@ -44,8 +44,9 @@ export function PrivacyPage() {
           release notifications are deleted after 90 days.
         </p>
         <p>
-          A Mihon or AniYomi backup is read once and discarded. Only the titles, progress and
-          tracker status found in it are kept, for seven days, so you can review the import.
+          A Mihon or AniYomi backup is read once and discarded. Titles, progress, tracker
+          status and source links are kept for seven days so you can review the import. Source names
+          and links of the titles you import stay with your library.
         </p>
       </section>
       <section>
@@ -83,8 +84,8 @@ export function PrivacyPage() {
           You can edit or remove any library entry, rating or review at any time, except that a review
           hidden by a moderator can be edited but not removed. In{' '}
           <MuiLink component={Link} to="/settings/account" underline="always">account settings</MuiLink> you can download
-          everything stored about you as a file, and delete your account, which removes your library,
-          ratings, reviews, reports and activity for good.
+          your account details, library, ratings, reviews, reports and activity as a file, and delete
+          your account, which removes your library, ratings, reviews, reports and activity for good.
         </p>
       </section>
     </LegalPage>

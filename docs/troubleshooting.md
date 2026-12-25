@@ -15,7 +15,7 @@ Troubleshooting lists the failures that Graphite Tracker reports, with their cau
 | Registration returns `The email could not be sent. Try again later.` | SMTP is unreachable or not configured. | Check `EMAIL_HOST`, `EMAIL_PORT` and the SMTP credentials. Locally, check that `mailpit` is running. |
 | Registration returns `Sign-up is closed` or `Sign-up is by invitation. Use the email address that was invited.` | `SIGNUP_MODE` is `closed`, or `invite` without this address in `INVITED_EMAILS`. | Change `SIGNUP_MODE`, or add the address to `INVITED_EMAILS`, and restart the server. |
 | Sign-in returns `Verify your email before signing in` | The account has not been verified. | Open the link from the verification email, or request a new one with `POST /auth/resend-verification`. Locally, read it in Mailpit at `http://localhost:4025`. |
-| Sign-in returns `Account is inactive` | An administrator deactivated the account. | Contact an administrator. |
+| Sign-in returns `This account was deactivated` | An administrator deactivated the account. | Contact an administrator. |
 | `refresh`, `logout` or password change returns `Request origin is not trusted` | The request `Origin` is missing from `AUTH_TRUSTED_ORIGINS`. | Add the application origin to `AUTH_TRUSTED_ORIGINS`. |
 | The Admin link does not appear after the system manager command | The command ends every session of the account. | Sign out and sign in again. |
 | `system-manager:grant` fails with `... is the system manager; add --transfer to hand the role over` | A system manager already exists. | Add `--transfer`. |

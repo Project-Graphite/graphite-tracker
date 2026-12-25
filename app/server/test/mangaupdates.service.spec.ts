@@ -282,6 +282,34 @@ describe('MangaUpdatesService', () => {
     );
   });
 
+  it('shows descriptions as plain text without the trailing link lists', async () => {
+    const description = [
+      'From Viz:  ',
+      'Luffy sets out for the **"One Piece,"** as told in *Romance Dawn*.',
+      '',
+      '**Official Japanese:**  ',
+      '[Jump Comics](https://www.shueisha.co.jp/books/items/contents.html?isbn=4-08-872509-3), [Zebrack](https://zebrack-comic.shueisha.co.jp/title/59)',
+      '',
+      '**Official Translations:**  ',
+      'Read for FREE on Manga Plus ([English](https://mangaplus.shueisha.co.jp/titles/100020))',
+      '',
+      '[French](https://www.ono.live/manga/one-piece-chapitres), Korean ([Kakao Page](https://page.kakao.com/content/46347471))',
+      '',
+      '##### **Notes:** Also serialised in [Shonen Jump](https://www.viz.com/shonenjump).',
+    ].join('\n');
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockImplementation(() => Promise.resolve(json({ ...series, description }))),
+    );
+    const service = new MangaUpdatesService(genreCache() as never, new ConnectorHttpService());
+
+    const result = await service.details('manhwa', '50369844984');
+
+    expect(result.synopsis).toBe(
+      'From Viz:\nLuffy sets out for the "One Piece," as told in Romance Dawn.\n\nNotes: Also serialised in Shonen Jump.',
+    );
+  });
+
   it('reports the latest chapter and nothing before the first one', async () => {
     const request = vi
       .fn()

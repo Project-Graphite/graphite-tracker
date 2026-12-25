@@ -48,7 +48,7 @@ export function SourcesPage() {
   return (
     <div className="fade-in">
       <p className="m-0 max-w-3xl text-muted">
-        Choose which approved connectors you use and which one to prefer. Changing a source never
+        Choose which sites your titles come from and which one to prefer. Changing a source never
         removes library progress.
       </p>
       {error && <Alert className="mt-5" severity="error">{error}</Alert>}

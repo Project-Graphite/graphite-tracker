@@ -74,7 +74,7 @@ export function SearchPage() {
 
   return (
     <div className="page-enter">
-      <p className="eyebrow">Unified catalogue</p>
+      <p className="eyebrow">Every medium</p>
       <h1 className="page-title">{query.length >= 2 ? `Results for “${query}”` : 'Search'}</h1>
       <form className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-[1fr_auto]" key={query} noValidate onSubmit={submit} role="search">
         <MuiTextField
