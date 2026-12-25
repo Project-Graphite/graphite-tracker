@@ -7,7 +7,7 @@ Backup import reads a Mihon or AniYomi backup file, matches its titles to catalo
 | Property | Value |
 | :--- | :--- |
 | Upload field | `file`, one file per request |
-| Applications | Mihon (manga) and AniYomi (anime) |
+| Applications | Mihon (manga and manhwa) and AniYomi (anime, manga and manhwa) |
 | Compressed size limit | 50 MiB |
 | Decompressed size limit | 200 MiB |
 | Entry limit | 10,000 entries |

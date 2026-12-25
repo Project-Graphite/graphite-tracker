@@ -152,10 +152,10 @@ export function TitleDetailsPage() {
             <EmptyState title="Title not found">
               <p className="mt-2 mb-0 text-muted">
                 {site.data?.adultContentEnabled === false ? (
-                  'This title is not available from its source, or it is adult content, which Graphite Tracker does not show.'
+                  'This title is not available on Graphite Tracker.'
                 ) : (
                   <>
-                    This title is not available from its source, or it is adult content hidden by your{' '}
+                    This title is not available on Graphite Tracker. It may be adult content hidden by your{' '}
                     <MuiLink component={Link} to="/settings" underline="always">content settings</MuiLink>.
                   </>
                 )}
