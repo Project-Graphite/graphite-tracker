@@ -6,9 +6,9 @@ const maxDecompressedBytes = 200 * 1024 * 1024;
 const maxEntries = 10_000;
 const maxTextLength = 300;
 
-export type ImportedState = 'planned' | 'in_progress' | 'completed' | 'dropped';
+type ImportedState = 'planned' | 'in_progress' | 'completed' | 'dropped';
 
-export interface BackupEntry {
+interface BackupEntry {
   kind: 'manga' | 'anime';
   title: string;
   trackerTitles: string[];
@@ -178,6 +178,11 @@ export function parseBackup(file: Buffer): ParsedBackup {
       title,
     })),
   ].filter(({ title }) => title.favorite);
+  if (titles.length === 0) {
+    throw new BackupError(
+      'The backup has no library entries. Create it again with library entries included.',
+    );
+  }
   if (titles.length > maxEntries) {
     throw new BackupError('The backup has more than 10,000 library entries');
   }

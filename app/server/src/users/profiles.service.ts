@@ -5,6 +5,7 @@ import {
   catalogItemSummaryInclude,
 } from '../catalog/catalog-item-summary';
 import { libraryStates } from '../library/library.service';
+import { paged } from '../pagination/paged';
 import { PrismaService } from '../prisma/prisma.service';
 import type { AuthenticatedUser } from '../auth/auth.types';
 import {
@@ -38,15 +39,6 @@ function shownRatingWhere(admin: boolean) {
     hiddenAt: null,
     ...(admin ? {} : { visibility: ReviewVisibility.PUBLIC }),
   } satisfies Prisma.ReviewWhereInput;
-}
-
-function paged<T>(page: number, total: number, results: T[]) {
-  return {
-    page,
-    totalPages: Math.max(1, Math.ceil(total / pageSize)),
-    totalResults: total,
-    results,
-  };
 }
 
 @Injectable()
@@ -112,6 +104,7 @@ export class ProfilesService {
     ]);
     return paged(
       page,
+      pageSize,
       total,
       events.map((event) => ({
         id: event.id,
@@ -156,6 +149,7 @@ export class ProfilesService {
     ]);
     return paged(
       query.page,
+      pageSize,
       total,
       entries.map((entry) => ({
         id: entry.id,
@@ -195,6 +189,7 @@ export class ProfilesService {
     ]);
     return paged(
       page,
+      pageSize,
       total,
       reviews.map((review) => ({
         rating: review.rating,
@@ -226,6 +221,7 @@ export class ProfilesService {
     ]);
     return paged(
       page,
+      pageSize,
       total,
       reviews.map((review) => ({
         ...presentPublicReview(review),

@@ -4,7 +4,7 @@ import { JwtService } from '@nestjs/jwt';
 import { MediaCategory } from '@prisma/client';
 import { createHmac } from 'node:crypto';
 
-export type UnsubscribeScope =
+type UnsubscribeScope =
   | { scope: 'all' }
   | { scope: 'category'; category: MediaCategory }
   | { scope: 'title'; entryId: string };

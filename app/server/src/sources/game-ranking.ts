@@ -1,6 +1,6 @@
 import { normalizeTitle } from './normalize-title';
 
-export interface RankedGame {
+interface RankedGame {
   title: string;
   alternateTitles?: string[];
   ratingCount: number;

@@ -4,6 +4,7 @@ import {
   catalogItemSummary,
   catalogItemSummaryInclude,
 } from '../catalog/catalog-item-summary';
+import { paged } from '../pagination/paged';
 import { PrismaService } from '../prisma/prisma.service';
 
 const pageSize = 20;
@@ -42,12 +43,7 @@ export class InboxService {
         take: pageSize,
       }),
     ]);
-    return {
-      page,
-      totalPages: Math.max(1, Math.ceil(total / pageSize)),
-      totalResults: total,
-      results: notifications.map(present),
-    };
+    return paged(page, pageSize, total, notifications.map(present));
   }
 
   async summary(userId: string, since?: Date) {
