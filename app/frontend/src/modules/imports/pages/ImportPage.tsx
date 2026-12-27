@@ -24,9 +24,9 @@ export function ImportPage() {
     const problem = !file
       ? 'Choose a .tachibk or .proto.gz backup first.'
       : !/\.(tachibk|gz)$/i.test(file.name)
-        ? 'Choose a .tachibk or .proto.gz file. Other files cannot be read.'
+        ? 'Choose a .tachibk or .proto.gz backup.'
         : file.size > 50 * 1024 * 1024
-          ? 'Backups can be up to 50 MB.'
+          ? 'Choose a backup of 50 MiB or less.'
           : '';
     setFileError(problem);
     if (problem) return;
@@ -54,13 +54,11 @@ export function ImportPage() {
       <div className="mt-5 grid max-w-3xl gap-3 text-muted">
         <p className="m-0">
           Create a backup in Mihon or AniYomi and upload the <span className="mono-sm text-ink">.tachibk</span> or{' '}
-          <span className="mono-sm text-ink">.proto.gz</span> file. Manga and manhwa come from both
-          apps; AniYomi backups also bring anime.
+          <span className="mono-sm text-ink">.proto.gz</span> file. Both apps import manga and
+          manhwa; AniYomi also imports anime.
         </p>
         <p className="m-0">
-          Only titles, reading or watching progress and tracker status are read. Nothing changes in
-          your library until you review the matches and apply them. The file itself is discarded as
-          soon as it has been read.
+          Tracker reads titles, progress, tracker status, source names and links, then discards the file. Your library changes only when you apply the import.
         </p>
       </div>
       <form

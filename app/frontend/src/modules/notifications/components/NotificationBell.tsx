@@ -47,8 +47,7 @@ function NotificationPanel({ close }: { close: () => void }) {
           </div>
         ) : recent.data.results.length === 0 ? (
           <p className="m-0 px-4 py-6 text-sm text-muted">
-            Nothing yet. Turn on release notifications for a title in your library to hear about
-            new episodes, chapters and releases here.
+            No notifications yet. Turn on release notifications for a title in your library.
           </p>
         ) : (
           <NotificationList notifications={recent.data.results.slice(0, 8)} onOpen={close} />

@@ -208,7 +208,7 @@ export class LibraryService {
       (input.platforms ?? current.platforms).length === 0;
     if (input.notificationsEnabled && finished) {
       throw new BadRequestException(
-        'Notifications require a planned or in-progress state',
+        'Choose a planned or in-progress list to enable notifications.',
       );
     }
     if (
@@ -221,7 +221,7 @@ export class LibraryService {
       )
     ) {
       throw new BadRequestException(
-        'Release notifications are only for titles that are still coming out',
+        'Release notifications are unavailable for finished titles.',
       );
     }
     if (input.notificationsEnabled && withoutPlatforms) {
@@ -301,7 +301,7 @@ export class LibraryService {
       select: { id: true },
     });
     if (!source) {
-      throw new BadRequestException('Preferred source is not attached to this title');
+      throw new BadRequestException('Choose a source linked to this title.');
     }
     return source.id;
   }

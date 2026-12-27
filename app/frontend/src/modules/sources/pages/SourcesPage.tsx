@@ -48,8 +48,7 @@ export function SourcesPage() {
   return (
     <div className="fade-in">
       <p className="m-0 max-w-3xl text-muted">
-        Choose which sites your titles come from and which one to prefer. Changing a source never
-        removes library progress.
+        Choose which sources to use and which to prefer. Switching sources keeps your progress.
       </p>
       {error && <Alert className="mt-5" severity="error">{error}</Alert>}
       <section className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
@@ -92,7 +91,7 @@ export function SourcesPage() {
       <section className="mt-10 max-w-3xl">
         <h2 className="m-0 text-xl font-medium">Preferred sources</h2>
         <p className="mt-2 text-sm text-muted">
-          A title's own preference wins, then its category, then the global default.
+          Tracker checks the title preference first, then the category, then the global default.
         </p>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           <Select

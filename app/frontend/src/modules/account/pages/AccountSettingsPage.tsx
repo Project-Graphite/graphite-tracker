@@ -71,7 +71,7 @@ export function AccountSettingsPage() {
 
   return (
     <div className="fade-in grid max-w-3xl gap-12">
-      <Section description={`Signed in as ${current.email}. A new address takes effect once you open the link sent to it.`} title="Email">
+      <Section description={`Signed in as ${current.email}. Confirm your new email address using the link we send there.`} title="Email">
         <form
           className="mt-5 grid gap-4 sm:grid-cols-2"
           noValidate
@@ -120,7 +120,7 @@ export function AccountSettingsPage() {
           </div>
         </form>
       </Section>
-      <Section description="Changing it signs out every other device." title="Password">
+      <Section description="Changing your password signs you out on all other devices." title="Password">
         <form
           className="mt-5 grid gap-4 sm:grid-cols-2"
           noValidate
@@ -165,7 +165,7 @@ export function AccountSettingsPage() {
           </div>
         </form>
       </Section>
-      <Section description="Email digests arrive in the morning of this time zone." title="Time zone">
+      <Section description="Release emails are sent from 08:00 in this time zone." title="Time zone">
         <div className="mt-5 flex flex-wrap items-end gap-4">
           <Select
             className="min-w-64"
@@ -207,7 +207,7 @@ export function AccountSettingsPage() {
         </div>
       </Section>
       <Section
-        description="Deletes your account, library, ratings, reviews, reports and activity for good. Public reviews disappear from their titles."
+        description="Permanently deletes your account, library, ratings, reviews, reports and activity, including public reviews."
         title="Delete account"
       >
         <form

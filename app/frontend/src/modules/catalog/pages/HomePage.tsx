@@ -44,12 +44,12 @@ export function HomePage() {
         <p className="eyebrow">One library · every medium</p>
         <h1 className="page-title">Track what you watch, read and play.</h1>
         <p className="mt-5 max-w-2xl text-lg text-muted">
-          Movies, TV, anime, manga, manhwa and games in one library, with your progress in each.
+          Keep your progress for movies, TV, anime, manga, manhwa and games in one library.
         </p>
         <form className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-[1fr_auto]" noValidate onSubmit={submit} role="search">
           <MuiTextField
             name="query"
-            placeholder="Search every medium"
+            placeholder="Search all titles"
             size="small"
             slotProps={{
               htmlInput: {

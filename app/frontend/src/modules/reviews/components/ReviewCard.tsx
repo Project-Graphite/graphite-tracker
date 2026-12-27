@@ -43,7 +43,7 @@ function ReportDialog({ onClose, review }: { onClose: () => void; review: Public
       ) : (
         <form className="mt-6 grid gap-5" onSubmit={(event) => void report(event)}>
           <fieldset className="m-0 grid gap-2 border-0 p-0">
-            <FormLabel className="mb-2" component="legend">What is wrong with it?</FormLabel>
+            <FormLabel className="mb-2" component="legend">Why are you reporting this review?</FormLabel>
             {Object.entries(reportReasons).map(([value, label]) => (
               <Radio
                 checked={reason === value}

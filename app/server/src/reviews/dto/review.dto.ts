@@ -18,9 +18,9 @@ const trimmedOrNull = ({ value }: { value: unknown }) =>
 
 export class SaveReviewDto {
   @IsOptional()
-  @IsInt({ message: 'Ratings go from 1 to 10.' })
-  @Min(1, { message: 'Ratings go from 1 to 10.' })
-  @Max(10, { message: 'Ratings go from 1 to 10.' })
+  @IsInt({ message: 'Choose a whole number from 1 to 10.' })
+  @Min(1, { message: 'Choose a whole number from 1 to 10.' })
+  @Max(10, { message: 'Choose a whole number from 1 to 10.' })
   rating?: number | null;
 
   @IsOptional()

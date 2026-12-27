@@ -53,8 +53,7 @@ export function NotificationsPage() {
         <div className="mt-8">
           <EmptyState title="No notifications yet">
             <p className="mt-2 mb-0 text-muted">
-              Open a title in your <MuiLink component={Link} to="/library" underline="always">library</MuiLink> and turn on
-              release notifications to hear about what comes out next.
+              Open a title in your <MuiLink component={Link} to="/library" underline="always">library</MuiLink> and turn on release notifications.
             </p>
           </EmptyState>
         </div>

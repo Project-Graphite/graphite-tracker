@@ -341,8 +341,8 @@ export function ProfilePage() {
       {data.privateSections && (
         <Alert className="mt-5 max-w-3xl" severity="info">
           {data.isPublic
-            ? 'You see every section because you are an administrator. Sections marked private are hidden from everyone else.'
-            : 'This profile is private. You see it because you are an administrator; everyone else sees only the display name.'}
+            ? 'As an administrator, you can see all sections, including those marked private.'
+            : 'You can see this private profile as an administrator. Public visitors see only the display name.'}
         </Alert>
       )}
       {!data.isPublic && !data.privateSections ? (

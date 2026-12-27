@@ -5,7 +5,7 @@
 <p align="center">One library for what you watch, read and play.<br>Live at <a href="https://graphite-tracker.project-graphite.com">graphite-tracker.project-graphite.com</a>.</p>
 
 <p align="center">
-  <img src=".images/home.png" width="900" alt="The Graphite Tracker home page, with one search box for every medium and a row of recent movies">
+  <img src=".images/tour.webp" width="900" alt="A tour of Graphite Tracker: browsing recent movies and shows, searching for Dune, opening its page and looking through games">
 </p>
 
 It began as a placeholder, a page that existed only to prove that our pipeline could deploy something. Then I gave it a

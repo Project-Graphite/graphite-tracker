@@ -197,7 +197,7 @@ export function DiscoverPage({
     <div className="page-enter">
       <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
         <div className="min-w-0">
-          <p className="eyebrow">Every medium</p>
+          <p className="eyebrow">All categories</p>
           <h1 className="page-title">Discover {categoryLabels[category]}</h1>
         </div>
         <form
@@ -354,7 +354,7 @@ export function DiscoverPage({
         <div className="mt-10">
           <EmptyState title={`Search ${categoryLabels[category]}`}>
             <p className="mt-2 mb-0 text-muted">
-              Use the search above: enter at least two characters of a title, or paste a source link.
+              Enter at least two characters of a title or paste a source link.
             </p>
           </EmptyState>
         </div>
@@ -370,7 +370,7 @@ export function DiscoverPage({
           <section className="fade-in mt-10">
             {results.data.stale && (
               <Alert className="mb-5" severity="info">
-                The source is temporarily unavailable. Showing the most recent cached result.
+                The source is unavailable. Showing the latest saved results.
               </Alert>
             )}
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
@@ -386,7 +386,7 @@ export function DiscoverPage({
               <EmptyState title={results.data.totalPages > 1 ? 'Nothing on this page' : 'No titles found'}>
                 <p className="mt-2 mb-0 text-muted">
                   {results.data.totalPages > 1
-                    ? 'The source pages its results before your filters apply. Try the next page or broader filters.'
+                    ? 'Try the next page or broaden your filters. Filters apply to one page at a time.'
                     : 'Try broader filters or another search.'}
                 </p>
               </EmptyState>

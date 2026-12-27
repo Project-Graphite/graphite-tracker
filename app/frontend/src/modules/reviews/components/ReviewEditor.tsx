@@ -149,7 +149,7 @@ export function ReviewEditor({
           }}
           title="Delete your rating and review?"
         >
-          <p className="m-0">They are removed from this title, your profile and the site average.</p>
+          <p className="m-0">Your rating and review disappear from the title and your profile. Your rating no longer counts towards the site average.</p>
         </ConfirmDialog>
       )}
     </form>

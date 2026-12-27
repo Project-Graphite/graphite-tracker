@@ -18,7 +18,7 @@ export function VerifyPage() {
     setError('');
     if (
       !form.check(event.currentTarget, {
-        token: [required('Paste the code from the email link, or open the link itself.')],
+        token: [required('Open the link in your email or paste its code here.')],
       })
     ) {
       return;

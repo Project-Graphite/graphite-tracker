@@ -222,11 +222,11 @@ export class AuthService {
       text: [
         `Hi ${user.displayName},`,
         '',
-        'Someone asked to reset the password of your Graphite Tracker account. Choose a new one with this link within the next hour:',
+        'Someone requested a password reset for your Graphite Tracker account. Use this link within one hour to choose a new password.',
         '',
         this.mail.link(`/reset-password?token=${token}`),
         '',
-        'If that was not you, ignore this email and your password stays the same.',
+        'If you did not request a reset, ignore this email. Your password will stay the same.',
       ].join('\n'),
     });
   }
@@ -241,7 +241,7 @@ export class AuthService {
       record.purpose !== TokenPurpose.RESET_PASSWORD ||
       record.expiresAt <= new Date()
     ) {
-      throw new UnauthorizedException('Reset link is invalid or expired');
+      throw new UnauthorizedException('This reset link is invalid or expired. Request a new link.');
     }
     const now = new Date();
     await this.prisma.$transaction([
@@ -293,13 +293,13 @@ export class AuthService {
     }
     await this.deliver({
       to: user.email,
-      subject: 'Your Graphite Tracker email is being changed',
+      subject: 'Request to change your Graphite Tracker email address',
       text: [
         `Hi ${user.displayName},`,
         '',
-        'Someone asked to move your Graphite Tracker account to another email address. Nothing changes until that address is confirmed.',
+        'Someone requested a new email address for your Graphite Tracker account. The change takes effect only after the new address is confirmed.',
         '',
-        'If this was not you, reset your password now. That cancels the change:',
+        'If you did not request this change, reset your password now to cancel it.',
         '',
         this.mail.link('/forgot-password'),
       ].join('\n'),

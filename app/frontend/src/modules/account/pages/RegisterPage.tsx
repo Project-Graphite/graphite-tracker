@@ -29,7 +29,7 @@ export function RegisterPage() {
           (value) =>
             /^[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?$/.test(value.trim().toLowerCase())
               ? undefined
-              : 'Use letters, numbers, - and _, starting and ending with a letter or number.',
+              : 'Use letters, numbers, hyphens and underscores. Start and end with a letter or number.',
         ],
         email: [required('Enter your email address.'), emailAddress],
         password,
@@ -74,7 +74,7 @@ export function RegisterPage() {
       <section className="form-panel page-enter">
         <p className="eyebrow">Start a library</p>
         <h1 className="page-title">Sign-up is closed</h1>
-        <p className="mt-5 text-muted">This site is not taking new accounts.</p>
+        <p className="mt-5 text-muted">New accounts are currently disabled.</p>
         <p className="mt-6 text-sm text-muted">
           Already registered? <MuiLink component={Link} to="/login" underline="always">Sign in</MuiLink>
         </p>
@@ -93,7 +93,7 @@ export function RegisterPage() {
         <TextField autoComplete="name" label="Display name" maxLength={80} {...form.field('displayName')} />
         <TextField
           autoCapitalize="none"
-          hint="Your profile address. It cannot be changed later."
+          hint="Part of your profile URL. You cannot change it later."
           label="Handle"
           maxLength={32}
           spellCheck={false}

@@ -221,7 +221,7 @@ export function ImportBatchPage() {
       {detail.previouslyAppliedAt && (
         <Alert className="mt-6 max-w-3xl" severity="info">
           You applied this same backup on {new Date(detail.previouslyAppliedAt).toLocaleString()}.
-          Titles already in your library are left as they are unless you keep the greater progress.
+          You can keep your current progress or use the backup if it is further ahead.
         </Alert>
       )}
       {(error || detail.error) && <Alert className="mt-6 max-w-3xl" severity="error">{error || detail.error}</Alert>}
@@ -254,8 +254,8 @@ export function ImportBatchPage() {
             <FormLabel className="mb-2" component="legend">When a title is already in your library</FormLabel>
             {(
               [
-                ['add_missing', 'Leave it unchanged and only add missing titles'],
-                ['keep_greater_progress', 'Raise its progress when the backup is further along'],
+                ['add_missing', 'Keep current progress'],
+                ['keep_greater_progress', 'Use backup progress only if further ahead'],
               ] as const
             ).map(([value, label]) => (
               <Radio
@@ -268,7 +268,7 @@ export function ImportBatchPage() {
               />
             ))}
             <p className="mono-sm m-0 mt-1 text-faint">
-              Completed and dropped titles, ratings, reviews and notification settings are never changed.
+              Completed and dropped titles keep their progress. Ratings, reviews and notification settings stay the same. Source links may still be added.
             </p>
           </fieldset>
           <div className="flex flex-wrap items-center gap-3">
@@ -298,7 +298,7 @@ export function ImportBatchPage() {
                   }
                   size="small"
                 >
-                  Import all top suggestions
+                  Accept top suggestions
                 </Button>
               </>
             )}
@@ -329,7 +329,7 @@ export function ImportBatchPage() {
           {candidates.data &&
             (candidates.data.results.length === 0 ? (
               <div className="mt-6">
-                <EmptyState title="Nothing here" />
+                <EmptyState title="No entries" />
               </div>
             ) : (
               <div className="fade-in">
@@ -375,7 +375,7 @@ export function ImportBatchPage() {
           }}
           title="Delete this import review?"
         >
-          <p className="m-0">Your library is not changed. You can upload the backup again later.</p>
+          <p className="m-0">Deleting this review leaves your library unchanged. You can upload the backup again later.</p>
         </ConfirmDialog>
       )}
     </div>

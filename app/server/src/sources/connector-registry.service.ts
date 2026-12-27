@@ -174,7 +174,7 @@ export class ConnectorRegistryService {
       !connector.descriptor.enabled ||
       !connector.descriptor.categories.includes(category)
     ) {
-      throw new NotFoundException('No enabled connector supports this category');
+      throw new NotFoundException('No enabled source supports this category.');
     }
     return connector;
   }

@@ -40,22 +40,18 @@ export function NotificationSettingsPage() {
       {error && <Alert severity="error">{error}</Alert>}
       {suspended && (
         <Alert severity="info">
-          Emails stopped after the mail server rejected several digests to your address. Check the
-          address in <MuiLink component={Link} to="/settings/account" underline="always">account settings</MuiLink>, then
+          Your mail server rejected several digests. Check your email address in <MuiLink component={Link} to="/settings/account" underline="always">account settings</MuiLink>, then
           turn emails back on.
         </Alert>
       )}
       <section>
         <h2 className="m-0 text-xl font-medium">Release emails</h2>
         <p className="mt-2 text-sm text-muted">
-          Titles you turn release notifications on for in your library always appear in your{' '}
-          <MuiLink component={Link} to="/notifications" underline="always">notifications</MuiLink>, with a pop-up while you
-          are browsing. Emails are extra and optional.
+          Release updates for titles you follow appear in your{' '}
+          <MuiLink component={Link} to="/notifications" underline="always">notifications</MuiLink>, with a pop-up while you browse. Email is optional.
         </p>
         <p className="mt-2 text-sm text-muted">
-          One email collects new episodes, chapters and releases for the titles you turn
-          notifications on for in your library, while they are planned or in progress. Digests arrive
-          after 08:00 in the <MuiLink component={Link} to="/settings/account" underline="always">time zone</MuiLink> you
+          Each digest covers new episodes, chapters and releases for planned or in-progress titles you follow. Digests are sent from 08:00 in the <MuiLink component={Link} to="/settings/account" underline="always">time zone</MuiLink> you
           chose.
         </p>
         <label className="mt-5 flex items-start gap-3 rounded-xl border border-line bg-surface p-4">
@@ -67,7 +63,7 @@ export function NotificationSettingsPage() {
           />
           <span>
             <span className="block font-medium">Email me about new releases</span>
-            <span className="text-sm text-muted">Off until you turn it on. Every email has a one-click unsubscribe link.</span>
+            <span className="text-sm text-muted">Off by default. Every email includes a one-click unsubscribe link.</span>
           </span>
         </label>
         <fieldset className="m-0 mt-5 grid gap-2 border-0 p-0" disabled={busy || !enabled || suspended}>
@@ -75,7 +71,7 @@ export function NotificationSettingsPage() {
           {(
             [
               ['daily', 'Daily digest'],
-              ['weekly', 'Weekly digest, on Mondays'],
+              ['weekly', 'Weekly on Mondays'],
             ] as const
           ).map(([value, label]) => (
             <Radio

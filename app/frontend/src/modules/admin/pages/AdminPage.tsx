@@ -136,7 +136,7 @@ function RoleDialog({
       <p className="m-0">
         {appointing
           ? 'Administrators handle reports, hide and restore reviews, deactivate members and see private profiles and reviews.'
-          : 'They keep their account, library and reviews, and lose access to the admin page straight away.'}
+          : 'Admin access ends immediately. Their account, library and reviews stay intact.'}
       </p>
     </PasswordDialog>
   );
@@ -171,7 +171,7 @@ function SitePanel() {
     <div className="fade-in grid max-w-3xl gap-3">
       <Toggle
         checked={site.data.adultContentEnabled}
-        description="When this is off, adult titles stay out of search, discovery, imports and title pages for every reader, whatever their own setting says, and the reader setting is hidden."
+        description="Turning this off hides adult titles from search, discovery, imports and title pages for everyone. It also hides the personal setting."
         label="Allow adult content"
         onChange={setConfirming}
       />
@@ -192,15 +192,14 @@ function SitePanel() {
           <p className="m-0">
             {confirming
               ? 'Readers who turned adult content on in their settings will see it again.'
-              : 'Readers keep their own setting, and it applies again if you allow adult content later.'}
+              : 'Personal settings are saved and apply again if you allow adult content later.'}
           </p>
         </PasswordDialog>
       )}
       <section className="mt-8">
         <h2 className="m-0 text-xl font-medium">Default sources</h2>
         <p className="mt-2 text-sm text-muted">
-          Used wherever a reader hasn't chosen a source themselves, including the home page and
-          imports.
+          These apply when someone has no preferred source, including on the home page and during imports.
         </p>
         {sourceError && <Alert className="mt-4" severity="error">{sourceError}</Alert>}
         {sources.error && <Alert className="mt-4" severity="error">{sources.error}</Alert>}
@@ -457,8 +456,7 @@ export function AdminPage() {
       {tab === 'notifications' && (
         <>
           <p className="mt-0 mb-5 max-w-3xl text-sm text-muted">
-            Digests the mail server rejected three times in a row. Email notifications for those readers
-            stay suspended until they turn them back on.
+            After three consecutive rejections by the mail server, email notifications stop until the recipient turns them back on.
           </p>
           <Listing pageHref={pageHref} resource={notifications}>
             {(results) =>

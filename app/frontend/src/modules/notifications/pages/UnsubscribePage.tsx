@@ -12,11 +12,11 @@ type Unsubscribed =
   | { scope: 'title'; title: string | null };
 
 function outcome(result: Unsubscribed) {
-  if (result.scope === 'all') return 'You will not get release emails any more.';
+  if (result.scope === 'all') return 'Release emails are off.';
   if (result.scope === 'category') {
     return `You will not get release emails about ${categoryLabels[result.category].toLowerCase()} any more.`;
   }
-  return `You will not get release emails about ${result.title ?? 'this title'} any more.`;
+  return `Release emails are off for ${result.title ?? 'this title'}.`;
 }
 
 export function UnsubscribePage() {
@@ -50,7 +50,7 @@ export function UnsubscribePage() {
         <p className="mt-5 text-muted">{outcome(result)}</p>
       ) : (
         <>
-          <p className="mt-5 text-muted">Confirm to stop the emails this link belongs to.</p>
+          <p className="mt-5 text-muted">Select Unsubscribe to stop these release emails.</p>
           {error && <Alert severity="error">{error}</Alert>}
           <Button className="mt-6" disabled={busy} onClick={() => void unsubscribe()} variant="primary">
             {busy ? 'Unsubscribing…' : 'Unsubscribe'}

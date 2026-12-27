@@ -174,7 +174,7 @@ export function TitleDetailsPage() {
     <article className="page-enter">
       {back}
       {item.stale && (
-        <Alert className="mt-5" severity="info">This source is unavailable. Showing cached details.</Alert>
+        <Alert className="mt-5" severity="info">This source is unavailable. Showing saved details.</Alert>
       )}
       {item.backdropUrl && (
         <div

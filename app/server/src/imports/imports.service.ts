@@ -279,7 +279,7 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
       where: { batchId: id, match: ImportMatch.SUGGESTED, decision: null },
     });
     if (undecided > 0) {
-      throw new BadRequestException('Accept or skip every suggested match before applying');
+      throw new BadRequestException('Accept or skip each suggestion before applying the import.');
     }
     const started = await this.prisma.importBatch.updateMany({
       where: { id, state: ImportState.READY },
@@ -364,7 +364,7 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
       });
       const timer = setTimeout(() => {
         void worker.terminate();
-        reject(new Error('Reading the backup took too long'));
+        reject(new Error('Reading the backup timed out. Upload it again.'));
       }, parseTimeoutMs);
       worker.once('message', (result: { backup?: ParsedBackup; error?: string }) => {
         clearTimeout(timer);
@@ -377,7 +377,7 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
         reject(
           new Error(
             error.code === 'ERR_WORKER_OUT_OF_MEMORY'
-              ? 'The backup needs more memory than an import may use'
+              ? 'This backup is too large to process.'
               : 'The backup could not be read',
           ),
         );
@@ -448,7 +448,7 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
         where: { id: batchId, state: ImportState.APPLYING },
         data: {
           state: ImportState.READY,
-          error: `Applying stopped: ${error instanceof Error ? error.message : 'unknown error'}. Apply again to continue.`,
+          error: `Import paused (${error instanceof Error ? error.message : 'unknown error'}). Select Apply import to continue.`,
         },
       });
     }

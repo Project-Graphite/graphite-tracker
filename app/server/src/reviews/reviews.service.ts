@@ -115,7 +115,7 @@ export class ReviewsService {
       throw new BadRequestException('Add a rating or write a review');
     }
     if (title !== null && body === null) {
-      throw new BadRequestException('A review title needs a review');
+      throw new BadRequestException('Write a review or remove its title.');
     }
     const key = { userId_catalogItemId: { userId, catalogItemId } };
     const [item, entry, existing] = await Promise.all([

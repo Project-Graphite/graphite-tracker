@@ -90,7 +90,7 @@ export function ResetPasswordPage() {
       <section className="form-panel page-enter">
         <p className="eyebrow">Password changed</p>
         <h1 className="page-title">Sign in with your new password.</h1>
-        <p className="mt-5 text-muted">Every device that was signed in has been signed out.</p>
+        <p className="mt-5 text-muted">You have been signed out on all devices.</p>
         <Button className="mt-7" href="/login" variant="primary">Sign in</Button>
       </section>
     );
