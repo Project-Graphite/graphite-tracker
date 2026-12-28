@@ -135,7 +135,7 @@ const uuid = /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 
 export function parseBackup(file: Buffer): ParsedBackup {
   if (file.length > maxBackupBytes) {
-    throw new BackupError('The backup is larger than 50 MiB');
+    throw new BackupError('Backup over 50 MiB');
   }
   if (file[0] !== 0x1f || file[1] !== 0x8b) {
     throw new BackupError('Not a gzipped Mihon or AniYomi backup');
@@ -146,7 +146,7 @@ export function parseBackup(file: Buffer): ParsedBackup {
   } catch (error) {
     throw new BackupError(
       error instanceof RangeError
-        ? 'The backup is larger than 200 MiB once decompressed'
+        ? 'Backup over 200 MiB once decompressed'
         : 'Backup decompression failed',
     );
   }
@@ -180,11 +180,11 @@ export function parseBackup(file: Buffer): ParsedBackup {
   ].filter(({ title }) => title.favorite);
   if (titles.length === 0) {
     throw new BackupError(
-      'The backup has no library entries. Create it again with library entries included.',
+      'No library entries in backup. Create it again with library entries included.',
     );
   }
   if (titles.length > maxEntries) {
-    throw new BackupError('The backup has more than 10,000 library entries');
+    throw new BackupError('Backup has over 10,000 library entries');
   }
   return {
     app:

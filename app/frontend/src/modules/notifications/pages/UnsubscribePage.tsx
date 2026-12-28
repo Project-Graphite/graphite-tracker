@@ -14,7 +14,7 @@ type Unsubscribed =
 function outcome(result: Unsubscribed) {
   if (result.scope === 'all') return 'Release emails are off.';
   if (result.scope === 'category') {
-    return `You will not get release emails about ${categoryLabels[result.category].toLowerCase()} any more.`;
+    return `Release emails are off for ${categoryLabels[result.category].toLowerCase()}.`;
   }
   return `Release emails are off for ${result.title ?? 'this title'}.`;
 }

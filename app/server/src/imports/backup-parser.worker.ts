@@ -6,6 +6,6 @@ try {
   parentPort?.postMessage({ backup: parseBackup(readFileSync(workerData as string)) });
 } catch (error) {
   parentPort?.postMessage({
-    error: error instanceof BackupError ? error.message : 'The backup could not be read',
+    error: error instanceof BackupError ? error.message : "Couldn't read backup",
   });
 }

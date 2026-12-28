@@ -267,8 +267,8 @@ describe('ImportsService', () => {
     await vi.waitFor(() => expect(parseInWorker).toHaveBeenCalledWith('first'));
     expect(parseInWorker).toHaveBeenCalledTimes(1);
 
-    failFirst(new Error('The backup could not be read'));
-    await expect(first).rejects.toThrow('The backup could not be read');
+    failFirst(new Error("Couldn't read backup"));
+    await expect(first).rejects.toThrow("Couldn't read backup");
     await expect(second).resolves.toEqual({ app: 'mihon', entries: [] });
     expect(parseInWorker).toHaveBeenLastCalledWith('second');
   });
