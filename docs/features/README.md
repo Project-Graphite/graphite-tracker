@@ -1,6 +1,6 @@
 # Features
 
-Graphite Tracker features are the user-facing capabilities of the application, each backed by a module of the NestJS API.
+Overview of Graphite Tracker's features and supported media categories.
 
 - [Catalogue and sources](catalogue.md): search, discovery, link recognition and source selection.
 - [Library](library.md): states, progress fields and library lookups.

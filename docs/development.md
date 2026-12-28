@@ -1,6 +1,6 @@
 # Development
 
-Development of Graphite Tracker uses an npm workspace in `app/` with a NestJS server and a React frontend, run locally through Docker Compose.
+Graphite Tracker uses an npm workspace in `app/` with a NestJS server and a React frontend, run locally with Docker Compose.
 
 ## Repository layout
 

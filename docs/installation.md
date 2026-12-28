@@ -1,6 +1,6 @@
 # Installation
 
-Installation starts the local Graphite Tracker stack (API, frontend, PostgreSQL, Redis and Mailpit) with Docker Compose.
+How to run the local Graphite Tracker stack (API, frontend, PostgreSQL, Redis and Mailpit) with Docker Compose.
 
 ## Requirements
 

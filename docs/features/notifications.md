@@ -1,6 +1,6 @@
 # Notifications
 
-Notifications tell a reader about new releases (episodes, chapters, release dates) of titles in their library, through an in-app inbox and optional email digests.
+Notifications alert users to new releases (episodes, chapters and release dates) for titles in their library, via an in-app inbox and optional email digests.
 
 ## Following a title
 
@@ -8,10 +8,10 @@ A library entry produces notifications when all of these hold:
 
 - `notificationsEnabled` is `true` on the entry.
 - The entry state is `planned` or `in_progress`.
-- The reader's account is active.
+- The user's account is active.
 - The entry's effective source provides release updates (the `RELEASES` capability). For games, the release platform must be one of the entry's `platforms`.
 
-Inbox notifications need only these conditions. Email additionally requires the reader's notification preference to be enabled and not suspended, and the title's category to be among the preference categories.
+Inbox notifications need only these conditions. Email additionally requires the user's notification preference to be enabled and not suspended, and the title's category to be among the preference categories.
 
 ## Release monitoring
 
@@ -40,10 +40,10 @@ Read notifications are removed after 90 days and unread notifications after 180 
 
 Preferences are read and changed with `GET` and `PATCH /me/notification-preferences`.
 
-A digest is sent from 08:00 in the reader's `timeZone`, at most once per local day. A `weekly` digest is sent on Mondays. Digests are sent only when `EMAIL_HOST` is configured. Each digest carries links to stop emails for one title, one category or all release emails, and `List-Unsubscribe` headers for one-click unsubscribing. Unsubscribe tokens are valid for 180 days. `POST /notifications/unsubscribe?token=` applies a token.
+Digests are sent from 08:00 in the user's `timeZone` when `EMAIL_HOST` is configured, at most once per local day (Mondays for `weekly`). Each digest includes `List-Unsubscribe` headers and links to stop emails for one title, one category or all releases. Unsubscribe tokens stay valid for 180 days and are applied via `POST /notifications/unsubscribe?token=`.
 
-Events that were sent or skipped are removed after 90 days. A digest marked sent more than an hour ago without the reader's `lastDigestAt` advancing is queued again.
+Sent or skipped events are removed after 90 days. A digest marked sent over an hour ago without updating the user's `lastDigestAt` is re-queued.
 
 ## Delivery failures
 
-A refused delivery increments the reader's failure count. After three failures where the mail server permanently refused the message, the reader's email notifications are suspended. Enabling notifications again clears the suspension. Administrators see failed deliveries at `GET /admin/notifications`.
+A refused delivery increments the user's failure count. After three permanent delivery failures, the user's email notifications are suspended until re-enabled. Administrators can view failed deliveries at `GET /admin/notifications`.

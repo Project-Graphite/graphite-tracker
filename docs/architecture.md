@@ -50,4 +50,4 @@ A run does not start while the previous run is still active. Backup imports run 
 | Connector cache and rate-limit counters | Redis, with an in-process copy of up to 500 cache entries. When Redis is unavailable, the server keeps working from the in-process copy, and rate limits use an in-process counter. |
 | Uploaded backup files | A temporary directory on the server, cleared at start |
 
-A catalogue item can hold entries from several sources, which is how a library entry keeps working when a reader changes source. See the [data model](reference/data-model.md).
+A catalogue item can hold entries from several sources, which is how a library entry keeps working when a user changes source. See the [data model](reference/data-model.md).

@@ -1,6 +1,6 @@
 # Accounts and roles
 
-Accounts identify readers by email and handle. Each account has one of three roles that decide which moderation and site operations it can use.
+Accounts identify users by email and handle. Each account has one of three roles that control moderation and site administration access.
 
 ## Registration and sign-in
 
@@ -34,7 +34,7 @@ Sign-in returns a short-lived access token in the response body and sets a refre
 
 | Role | Can |
 | :--- | :--- |
-| `member` | Use every reader feature. |
+| `member` | Use all standard features. |
 | `admin` | Moderate reports and reviews, deactivate and reactivate members, see private profiles, reviews and hidden entries, and see failed release emails on `/admin`. |
 | `system_manager` | Everything an administrator can, plus appoint and remove administrators, turn adult content off for the whole site, and choose the default source per category. |
 
@@ -68,4 +68,4 @@ The `/admin` page and the `/admin` API require the `admin` or `system_manager` r
 | Allow or disallow adult content for the site | System manager | `PATCH /admin/site`, confirmed with the caller's password |
 | Set the default source for a category | System manager | `PUT /admin/site/sources/:category` |
 
-When the system manager switches off adult content, it is hidden for every reader. Readers keep their own setting, which applies again if adult content is allowed later.
+When the system manager turns off adult content, it is hidden for every user. Individual user settings are preserved and apply again if adult content is re-enabled.

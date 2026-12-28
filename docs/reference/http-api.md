@@ -1,6 +1,6 @@
 # HTTP API
 
-The HTTP API is the REST interface of the Graphite Tracker server, served under the prefix `/api/v1`.
+REST API endpoints for Graphite Tracker, served under `/api/v1`.
 
 ## Conventions
 
@@ -153,7 +153,7 @@ Authentication values in the tables below:
 
 ## Rate limits
 
-Rate limits are counted per user for authenticated routes and per client address otherwise. An exceeded limit returns `429` with `Too many requests. Try again later.`
+Rate limits are counted per user for authenticated routes and per client IP address otherwise. An exceeded limit returns `429` with `Too many requests. Try again later.`
 
 | Bucket | Routes | Limit |
 | :--- | :--- | :--- |

@@ -1,6 +1,6 @@
 # Configuration
 
-Configuration of Graphite Tracker is a set of environment variables read by the server, plus a few values fixed in code.
+Graphite Tracker is configured through environment variables read by the server, alongside fixed application limits.
 
 `.env.example` lists the variables used locally, which `compose.yaml` passes to the `server` service. `.env.production.example` lists the ones `compose.prod.yaml` reads. Values are not repeated here.
 
@@ -40,7 +40,7 @@ Configuration of Graphite Tracker is a set of environment variables read by the 
 | `manga`, `manhwa` | MangaUpdates, MangaDex | None |
 | `game` | IGDB or RAWG, selected by `GAME_SOURCE` | IGDB credentials or `RAWG_API_KEY` |
 
-For a category, the first enabled connector in this order is the default: AniList, TMDB, MangaUpdates, MangaDex, IGDB, RAWG. The system manager can choose a site default per category, and readers can set global or per-category preferences in Settings, Sources. See [Catalogue and sources](features/catalogue.md).
+For a category, the first enabled connector in this order is the default: AniList, TMDB, MangaUpdates, MangaDex, IGDB, RAWG. The system manager can choose a site default per category, and users can set global or per-category preferences in **Settings > Sources**. See [Catalogue and sources](features/catalogue.md).
 
 ## Values fixed in code
 

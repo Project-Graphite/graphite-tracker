@@ -40,4 +40,4 @@ Graphite Tracker is a self-hosted tracker for movies, television, anime, manga, 
   - [Data model](reference/data-model.md): the Prisma entities and enumerations.
 - [Deployment](deployment.md): the production image, port, health checks and migrations.
 - [Development](development.md): repository layout, commands and CI checks.
-- [Troubleshooting](troubleshooting.md): symptoms, causes and resolutions.
+- [Troubleshooting](troubleshooting.md): common issues and how to fix them.
