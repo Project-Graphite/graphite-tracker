@@ -122,7 +122,7 @@ export class SourceSettingsService implements OnModuleInit {
     this.assertCategory(category);
     const source = await this.enabledSource(userId, key);
     if (!source.categories.includes(mediaCategories[category])) {
-      throw new NotFoundException('Source does not support this category');
+      throw new NotFoundException('Source does not support the category');
     }
     await this.prisma.categorySourcePreference.upsert({
       where: { userId_category: { userId, category: mediaCategories[category] } },
@@ -155,7 +155,7 @@ export class SourceSettingsService implements OnModuleInit {
       where: { userId_sourceId: { userId, sourceId: source.id } },
     });
     if (setting?.enabled === false) {
-      throw new BadRequestException('Enable this source before selecting it');
+      throw new BadRequestException('Enable the source before selecting it');
     }
     return source;
   }

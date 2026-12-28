@@ -114,7 +114,7 @@ export function ProfileSettingsPage() {
       });
       return true;
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not save your settings'));
+      setError(errorMessage(reason, "Couldn't save your settings"));
       return false;
     }
   }
@@ -178,11 +178,7 @@ export function ProfileSettingsPage() {
       <section>
         <h2 className="m-0 text-xl font-medium">Privacy</h2>
         <p className="mt-2 text-sm text-muted">
-          Profiles are private until you publish them. A private profile shows only your display
-          name, and a hidden section shows neither its entries nor their counts. To keep a single
-          title off your profile, choose Hide from my profile in its library entry. Public reviews
-          stay visible on each title either way. Administrators can see private profiles and sections to
-          deal with abuse.
+          Profiles start private and show only your display name. Hidden sections hide entries and counts. Choose Hide from my profile in a library entry to exclude a title. Public reviews remain on title pages. Administrators can see private profiles and sections to deal with abuse.
         </p>
         <label className="mt-5 flex items-start gap-3 rounded-xl border border-line bg-surface p-4">
           <Checkbox
@@ -192,7 +188,7 @@ export function ProfileSettingsPage() {
           />
           <span>
             <span className="block font-medium">Public profile</span>
-            <span className="text-sm text-muted">Anyone with your profile link can see the sections below.</span>
+            <span className="text-sm text-muted">Anyone with the link can see the sections you select.</span>
           </span>
         </label>
         <fieldset className="m-0 mt-4 grid gap-3 border-0 p-0" disabled={!data.privacy.isPublic}>
@@ -223,14 +219,12 @@ export function ProfileSettingsPage() {
           )
         ) : !site.data.adultContentEnabled ? (
           <Alert className="mt-4" severity="info">
-            Adult content is turned off on Graphite Tracker, so adult titles stay out of search,
-            discovery, imports and title pages for everyone. Titles already in your library are kept.
+            Graphite Tracker hides adult titles from search, discovery, imports and title pages for everyone. Existing library entries stay.
           </Alert>
         ) : (
           <>
             <p className="mt-2 text-sm text-muted">
-              Adult titles stay out of search, discovery, imports and title pages until you turn this
-              on. Titles already in your library are kept either way.
+              Adult titles stay out of search, discovery, imports and title pages while off. Titles already in your library are kept either way.
             </p>
             <div className="mt-5 grid gap-3">
               <Toggle
@@ -257,8 +251,7 @@ export function ProfileSettingsPage() {
                     while the blur option is on.
                   </p>
                   <p className="m-0">
-                    Sources label this content themselves, so the filter is best effort in both
-                    directions. Turning it on confirms that you are an adult and want to see it.
+                    Sources may miss adult titles or label other titles incorrectly. Turning it on confirms you are an adult and want to see adult content.
                   </p>
                 </div>
                 <div className="mt-6 flex justify-end gap-3">

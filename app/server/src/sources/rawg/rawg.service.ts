@@ -326,7 +326,7 @@ export class RawgService {
       } as Record<string, string>
     )[value];
     if (!ordering) {
-      throw new BadRequestException('Sort does not match this media category');
+      throw new BadRequestException('Sort does not match the media category');
     }
     return ordering;
   }

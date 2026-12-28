@@ -27,7 +27,7 @@ export function ForgotPasswordPage() {
       });
       setSentTo(email);
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not send the reset link'));
+      setError(errorMessage(reason, "Couldn't send reset link"));
     } finally {
       setBusy(false);
     }
@@ -79,7 +79,7 @@ export function ResetPasswordPage() {
       });
       setDone(true);
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not reset the password'));
+      setError(errorMessage(reason, "Couldn't reset password"));
     } finally {
       setBusy(false);
     }
@@ -90,7 +90,7 @@ export function ResetPasswordPage() {
       <section className="form-panel page-enter">
         <p className="eyebrow">Password changed</p>
         <h1 className="page-title">Sign in with your new password.</h1>
-        <p className="mt-5 text-muted">Every device that was signed in has been signed out.</p>
+        <p className="mt-5 text-muted">Signed out on all devices</p>
         <Button className="mt-7" href="/login" variant="primary">Sign in</Button>
       </section>
     );

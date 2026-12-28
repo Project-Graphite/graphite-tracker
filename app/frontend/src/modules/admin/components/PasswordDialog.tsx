@@ -35,7 +35,7 @@ export function PasswordDialog({
       await onConfirm(password);
       onClose();
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not save this change'));
+      setError(errorMessage(reason, "Couldn't save change"));
       setBusy(false);
     }
   }

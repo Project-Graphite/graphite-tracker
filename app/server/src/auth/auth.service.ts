@@ -37,7 +37,7 @@ function alreadyRegistered(error: unknown) {
 }
 
 function emailUnavailable() {
-  return new ServiceUnavailableException('The email could not be sent. Try again later.');
+  return new ServiceUnavailableException("Couldn't send email. Try again later.");
 }
 
 @Injectable()
@@ -82,7 +82,7 @@ export class AuthService {
       throw new ForbiddenException('Sign-up is closed');
     }
     if (signUp === 'invite' && !this.invitedEmails.has(input.email)) {
-      throw new ForbiddenException('Sign-up is by invitation. Use the email address that was invited.');
+      throw new ForbiddenException('Invitation only. Use the invited email address.');
     }
     const passwordHash = await this.hashPassword(input.password);
     try {
@@ -128,7 +128,7 @@ export class AuthService {
       record.purpose === TokenPurpose.RESET_PASSWORD ||
       record.expiresAt <= new Date()
     ) {
-      throw new UnauthorizedException('This link has expired or was already used. Sign in to get a new one.');
+      throw new UnauthorizedException('Link expired or already used. Sign in to get a new one.');
     }
     try {
       await this.prisma.$transaction([
@@ -160,7 +160,7 @@ export class AuthService {
       throw new UnauthorizedException('Verify your email before signing in');
     }
     if (!user.isActive) {
-      throw new UnauthorizedException('This account was deactivated. Contact an administrator.');
+      throw new UnauthorizedException('Account deactivated. Contact an administrator.');
     }
     return this.issueSession(user);
   }
@@ -222,11 +222,11 @@ export class AuthService {
       text: [
         `Hi ${user.displayName},`,
         '',
-        'Someone asked to reset the password of your Graphite Tracker account. Choose a new one with this link within the next hour:',
+        'Someone requested a password reset for your Graphite Tracker account. Use this link within one hour to choose a new password.',
         '',
         this.mail.link(`/reset-password?token=${token}`),
         '',
-        'If that was not you, ignore this email and your password stays the same.',
+        'If you did not request a reset, ignore this email. Your password will stay the same.',
       ].join('\n'),
     });
   }
@@ -241,7 +241,7 @@ export class AuthService {
       record.purpose !== TokenPurpose.RESET_PASSWORD ||
       record.expiresAt <= new Date()
     ) {
-      throw new UnauthorizedException('Reset link is invalid or expired');
+      throw new UnauthorizedException('Reset link invalid or expired. Request a new link.');
     }
     const now = new Date();
     await this.prisma.$transaction([
@@ -283,7 +283,7 @@ export class AuthService {
   async requestEmailChange(userId: string, email: string, password: string) {
     const user = await this.userWithPassword(userId, password);
     if (email === user.email) {
-      throw new BadRequestException('This is already your email address');
+      throw new BadRequestException('Already your email address');
     }
     if (await this.prisma.user.findUnique({ where: { email }, select: { id: true } })) {
       throw new ConflictException('Email or handle is already registered');
@@ -293,13 +293,13 @@ export class AuthService {
     }
     await this.deliver({
       to: user.email,
-      subject: 'Your Graphite Tracker email is being changed',
+      subject: 'Request to change your Graphite Tracker email address',
       text: [
         `Hi ${user.displayName},`,
         '',
-        'Someone asked to move your Graphite Tracker account to another email address. Nothing changes until that address is confirmed.',
+        'Someone requested a new email address for your Graphite Tracker account. The change takes effect only after the new address is confirmed.',
         '',
-        'If this was not you, reset your password now. That cancels the change:',
+        'If you did not request this change, reset your password now to cancel it.',
         '',
         this.mail.link('/forgot-password'),
       ].join('\n'),
@@ -379,8 +379,8 @@ export class AuthService {
         `Hi ${user.displayName},`,
         '',
         changing
-          ? 'Confirm this address to use it for your Graphite Tracker account:'
-          : 'Confirm this address to finish creating your Graphite Tracker account:',
+          ? 'Confirm the address to use it for your Graphite Tracker account:'
+          : 'Confirm the address to finish creating your Graphite Tracker account:',
         '',
         this.mail.link(`/verify?token=${token}`),
         '',

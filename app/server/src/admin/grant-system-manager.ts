@@ -8,7 +8,7 @@ export async function grantSystemManager(prisma: PrismaService, email: string, t
         where: { email: email.trim().toLowerCase() },
       });
       if (!user) {
-        throw new Error('No account uses that email address');
+        throw new Error('No account with that email address');
       }
       if (!user.verifiedAt || !user.isActive) {
         throw new Error('The account must be verified and active');

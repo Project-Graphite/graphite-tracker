@@ -41,9 +41,9 @@ const tabs: Array<{ match: ImportMatch | 'conflict'; label: string }> = [
 ];
 
 const issues: Record<NonNullable<ImportCandidate['issue']>, string> = {
-  no_title: 'The backup entry has no title.',
-  no_connector: 'No source is configured for this kind of title.',
-  lookup_failed: 'The source could not be reached while matching.',
+  no_title: 'Backup entry has no title.',
+  no_connector: 'No source configured for this kind of title.',
+  lookup_failed: 'Source unreachable while matching',
 };
 
 const outcomes: Record<string, string> = {
@@ -221,7 +221,7 @@ export function ImportBatchPage() {
       {detail.previouslyAppliedAt && (
         <Alert className="mt-6 max-w-3xl" severity="info">
           You applied this same backup on {new Date(detail.previouslyAppliedAt).toLocaleString()}.
-          Titles already in your library are left as they are unless you keep the greater progress.
+          Keep your current progress or use the backup if it is further ahead.
         </Alert>
       )}
       {(error || detail.error) && <Alert className="mt-6 max-w-3xl" severity="error">{error || detail.error}</Alert>}
@@ -254,8 +254,8 @@ export function ImportBatchPage() {
             <FormLabel className="mb-2" component="legend">When a title is already in your library</FormLabel>
             {(
               [
-                ['add_missing', 'Leave it unchanged and only add missing titles'],
-                ['keep_greater_progress', 'Raise its progress when the backup is further along'],
+                ['add_missing', 'Keep current progress'],
+                ['keep_greater_progress', 'Use backup progress only if further ahead'],
               ] as const
             ).map(([value, label]) => (
               <Radio
@@ -268,7 +268,7 @@ export function ImportBatchPage() {
               />
             ))}
             <p className="mono-sm m-0 mt-1 text-faint">
-              Completed and dropped titles, ratings, reviews and notification settings are never changed.
+              Completed and dropped titles keep their progress. Ratings, reviews and notification settings stay the same. Source links may still be added.
             </p>
           </fieldset>
           <div className="flex flex-wrap items-center gap-3">
@@ -278,7 +278,7 @@ export function ImportBatchPage() {
                 void send(
                   `/imports/${id}/apply`,
                   { method: 'POST', body: JSON.stringify({ conflictPolicy: policy }) },
-                  'Could not apply the import',
+                  "Couldn't apply import",
                 )
               }
               variant="primary"
@@ -294,11 +294,11 @@ export function ImportBatchPage() {
                 <Button
                   disabled={busy}
                   onClick={() =>
-                    void send(`/imports/${id}/accept-suggestions`, { method: 'POST' }, 'Could not accept suggestions')
+                    void send(`/imports/${id}/accept-suggestions`, { method: 'POST' }, "Couldn't accept suggestions")
                   }
                   size="small"
                 >
-                  Import all top suggestions
+                  Accept top suggestions
                 </Button>
               </>
             )}
@@ -329,7 +329,7 @@ export function ImportBatchPage() {
           {candidates.data &&
             (candidates.data.results.length === 0 ? (
               <div className="mt-6">
-                <EmptyState title="Nothing here" />
+                <EmptyState title="No entries" />
               </div>
             ) : (
               <div className="fade-in">
@@ -343,7 +343,7 @@ export function ImportBatchPage() {
                         void send(
                           `/imports/${id}/candidates/${candidate.id}`,
                           { method: 'PATCH', body: JSON.stringify({ decision, choice }) },
-                          'Could not save this decision',
+                          "Couldn't save decision",
                         )
                       }
                     />
@@ -361,7 +361,7 @@ export function ImportBatchPage() {
       )}
       {!working && (
         <Button className="mt-10" onClick={() => setDeleting(true)} size="small" variant="text">
-          Delete this import review
+          Delete import review
         </Button>
       )}
       {deleting && (
@@ -373,9 +373,9 @@ export function ImportBatchPage() {
             await auth.request(`/imports/${id}`, { method: 'DELETE' });
             navigate('/import');
           }}
-          title="Delete this import review?"
+          title="Delete import review?"
         >
-          <p className="m-0">Your library is not changed. You can upload the backup again later.</p>
+          <p className="m-0">Deleting the review leaves your library unchanged. The backup can be uploaded again later.</p>
         </ConfirmDialog>
       )}
     </div>

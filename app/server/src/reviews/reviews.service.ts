@@ -115,7 +115,7 @@ export class ReviewsService {
       throw new BadRequestException('Add a rating or write a review');
     }
     if (title !== null && body === null) {
-      throw new BadRequestException('A review title needs a review');
+      throw new BadRequestException('Write a review or remove its title.');
     }
     const key = { userId_catalogItemId: { userId, catalogItemId } };
     const [item, entry, existing] = await Promise.all([
@@ -132,7 +132,7 @@ export class ReviewsService {
       entry?.state !== LibraryState.DROPPED
     ) {
       throw new ForbiddenException(
-        'Mark this title as completed or dropped before rating or reviewing it',
+        'Mark the title as completed or dropped before rating or reviewing',
       );
     }
     const data = {
@@ -200,7 +200,7 @@ export class ReviewsService {
       await this.prisma.reviewReport.create({ data: { reviewId, reporterId: userId, reason } });
     } catch (error) {
       if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2002') {
-        throw new ConflictException('You already reported this review');
+        throw new ConflictException('Review already reported');
       }
       throw error;
     }

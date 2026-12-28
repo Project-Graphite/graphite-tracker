@@ -12,7 +12,7 @@ import { ReviewCard } from './ReviewCard';
 import { ReviewEditor } from './ReviewEditor';
 
 const notInLibrary =
-  'Add this title to your library and finish or drop it to rate and review it.';
+  'Add to your library and finish or drop it to rate and review.';
 
 function YourReview({
   entry,
@@ -35,7 +35,7 @@ function YourReview({
   if (!review && !eligible) {
     return (
       <p className="mono-sm m-0 text-faint">
-        {entry ? 'Mark this title as completed or dropped to rate and review it.' : notInLibrary}
+        {entry ? 'Mark as completed or dropped to rate and review.' : notInLibrary}
       </p>
     );
   }
@@ -65,7 +65,7 @@ function YourReview({
           {review.hidden && ' · hidden by a moderator'}
         </p>
       ) : (
-        <p className="m-0 text-sm text-muted">You have not rated this title yet.</p>
+        <p className="m-0 text-sm text-muted">Not rated yet</p>
       )}
       <Button onClick={() => setEditing(true)} size="small">
         {review ? 'Edit' : 'Rate or review'}

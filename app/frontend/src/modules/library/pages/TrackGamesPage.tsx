@@ -106,7 +106,7 @@ export function TrackGamesPage() {
       <p className="eyebrow">Your game catalogue</p>
       <h1 className="page-title">Track games</h1>
       <p className="mt-5 max-w-2xl text-muted">
-        Find a game, choose its list, and record hours, completion and the platforms you play on.
+        Add games to a list and track hours played, completion and platforms.
       </p>
       <form className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-[1fr_auto]" key={query} noValidate onSubmit={submit} role="search">
         <MuiTextField
@@ -146,7 +146,7 @@ export function TrackGamesPage() {
         <section className="fade-in mt-10">
           {results.data.stale && (
             <Alert className="mb-5" severity="info">
-              The game source is temporarily unavailable. Showing the most recent cached result.
+              Game source unavailable. Showing latest saved results.
             </Alert>
           )}
           <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">

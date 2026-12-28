@@ -1,6 +1,6 @@
 # Backup import
 
-Backup import reads a Mihon or AniYomi backup file, matches its titles to catalogue entries and adds them to the reader's library after review.
+Backup import reads a Mihon or AniYomi backup file, matches its titles to catalogue entries and adds them to the user's library after review.
 
 ## Input
 
@@ -52,7 +52,7 @@ Candidates are listed 50 per page with `GET /imports/:id/candidates?match=`, whe
 3. `POST /imports/:id/accept-suggestions` accepts every undecided suggested candidate.
 4. `POST /imports/:id/apply` applies the accepted candidates with a `conflictPolicy`.
 
-Apply is refused while any suggested candidate has no decision.
+An import cannot be applied until every suggested candidate is accepted or skipped.
 
 | Conflict policy | Behaviour for a title already in the library |
 | :--- | :--- |

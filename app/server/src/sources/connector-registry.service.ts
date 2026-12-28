@@ -117,7 +117,7 @@ export class ConnectorRegistryService {
       () => connector.details(category, externalId),
     );
     if (isLgbtq(result.value) || (result.value.adult && !adult)) {
-      throw new NotFoundException('This title is not available');
+      throw new NotFoundException('Title unavailable');
     }
     return { ...result.value, stale: result.stale };
   }
@@ -159,7 +159,7 @@ export class ConnectorRegistryService {
         return { ...match, source: connector.descriptor.key };
       }
     }
-    throw new NotFoundException('This link is not from a supported source');
+    throw new NotFoundException('Unsupported source link');
   }
 
   resolve(category: CatalogCategory, source?: string) {
@@ -174,7 +174,7 @@ export class ConnectorRegistryService {
       !connector.descriptor.enabled ||
       !connector.descriptor.categories.includes(category)
     ) {
-      throw new NotFoundException('No enabled connector supports this category');
+      throw new NotFoundException('No enabled source supports the category.');
     }
     return connector;
   }

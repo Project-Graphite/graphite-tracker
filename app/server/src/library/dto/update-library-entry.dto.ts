@@ -24,42 +24,42 @@ export class UpdateLibraryEntryDto {
   @Type(() => Number)
   @IsInt({ message: 'Season must be a whole number.' })
   @Min(0, { message: 'Season cannot be negative.' })
-  @Max(1_000_000, { message: 'Season is too large.' })
+  @Max(1_000_000, { message: 'Season cannot exceed 1,000,000.' })
   progressSeason?: number | null;
 
   @IsOptional()
   @Type(() => Number)
   @IsInt({ message: 'Episode must be a whole number.' })
   @Min(0, { message: 'Episode cannot be negative.' })
-  @Max(1_000_000, { message: 'Episode is too large.' })
+  @Max(1_000_000, { message: 'Episode cannot exceed 1,000,000.' })
   progressEpisode?: number | null;
 
   @IsOptional()
   @Type(() => Number)
   @IsNumber({ maxDecimalPlaces: 2 }, { message: 'Chapter can have up to two decimals.' })
   @Min(0, { message: 'Chapter cannot be negative.' })
-  @Max(99_999_999.99, { message: 'Chapter is too large.' })
+  @Max(99_999_999.99, { message: 'Chapter cannot exceed 99,999,999.99.' })
   progressChapter?: number | null;
 
   @IsOptional()
   @Type(() => Number)
   @IsNumber({ maxDecimalPlaces: 2 }, { message: 'Volume can have up to two decimals.' })
   @Min(0, { message: 'Volume cannot be negative.' })
-  @Max(99_999_999.99, { message: 'Volume is too large.' })
+  @Max(99_999_999.99, { message: 'Volume cannot exceed 99,999,999.99.' })
   progressVolume?: number | null;
 
   @IsOptional()
   @Type(() => Number)
   @IsNumber({ maxDecimalPlaces: 2 }, { message: 'Hours played can have up to two decimals.' })
   @Min(0, { message: 'Hours played cannot be negative.' })
-  @Max(99_999_999.99, { message: 'Hours played is too large.' })
+  @Max(99_999_999.99, { message: 'Hours played cannot exceed 99,999,999.99.' })
   hoursPlayed?: number | null;
 
   @IsOptional()
   @Type(() => Number)
   @IsInt({ message: 'Completion must be a whole number.' })
   @Min(0, { message: 'Completion cannot be negative.' })
-  @Max(100, { message: 'Completion is too large.' })
+  @Max(100, { message: 'Completion cannot exceed 100%.' })
   completionPercentage?: number | null;
 
   @IsOptionalNotNull()

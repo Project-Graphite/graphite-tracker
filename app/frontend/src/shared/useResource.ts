@@ -38,7 +38,7 @@ export function useResource<T>(path: string | null, authenticated = false) {
         if (!isAbortError(reason)) {
           setState({
             key,
-            error: errorMessage(reason, 'Could not load this page'),
+            error: errorMessage(reason, 'Page unavailable'),
             status: reason instanceof ApiError ? reason.status : undefined,
           });
         }

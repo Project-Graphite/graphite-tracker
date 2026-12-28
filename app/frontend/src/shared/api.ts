@@ -11,7 +11,7 @@ export class ApiError extends Error {
 
 class OutageError extends ApiError {
   constructor() {
-    super('Graphite Tracker cannot be reached right now', 503);
+    super('Graphite Tracker unreachable', 503);
   }
 }
 

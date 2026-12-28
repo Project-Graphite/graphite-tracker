@@ -1,6 +1,6 @@
 # Reviews and profiles
 
-Reviews and profiles cover a reader's ratings, written reviews and public presence.
+Ratings, written reviews, moderation reports and public profile settings.
 
 ## Ratings and reviews
 
@@ -14,13 +14,13 @@ A review holds an optional rating, an optional title and an optional body for on
 | `containsSpoilers` | Boolean, default `false` |
 | `visibility` | `public` or `private` |
 
-A review needs a rating or a body. A first rating or review requires the title to be in the reader's library as `completed` or `dropped`; the API returns `403` otherwise. Reviews are saved with `PUT /items/:itemId/review`, read with `GET /items/:itemId/review` and deleted with `DELETE /items/:itemId/review`, where `:itemId` is the catalogue item ID.
+A review needs a rating or a body. A first rating or review requires the title to be in the user's library as `completed` or `dropped`; the API returns `403` otherwise. Reviews are saved with `PUT /items/:itemId/review`, read with `GET /items/:itemId/review` and deleted with `DELETE /items/:itemId/review`, where `:itemId` is the catalogue item ID.
 
 `GET /reviews?source=&externalId=` lists the public reviews of a title, 10 per page, together with the average rating and rating count. Hidden reviews and reviews of deactivated users are excluded from the average.
 
 ## Reports and moderation
 
-Readers report a review with `POST /reviews/:id/reports` and a `reason` of `spam`, `abuse`, `spoilers` or `other`. A reader can file one report per review.
+Users can report a review with `POST /reviews/:id/reports` and a `reason` of `spam`, `abuse`, `spoilers` or `other`. Each user can file one report per review.
 
 Administrators resolve a report as `dismissed` or `hidden`, and can hide or unhide a review directly. A hidden review stays visible to its author, who can edit it but not delete it. See [Accounts and roles](accounts-and-roles.md).
 

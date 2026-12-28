@@ -176,7 +176,7 @@ export function LibraryEntryEditor({
           body: JSON.stringify(input),
         }),
       );
-    }, 'Could not update this title');
+    }, "Couldn't update title");
 
   const removeImportedSource = (referenceId: string) =>
     void send(async () => {
@@ -187,7 +187,7 @@ export function LibraryEntryEditor({
         ...entry,
         importedSources: entry.importedSources.filter((source) => source.id !== referenceId),
       });
-    }, 'Could not remove this source');
+    }, "Couldn't remove source");
 
 
   return (
@@ -242,7 +242,7 @@ export function LibraryEntryEditor({
           />
           {!entry.item.releasing ? (
             <p className="mono-sm mt-1 mb-0 text-faint">
-              This title has finished coming out, so there is nothing new to announce.
+              No further releases to track
             </p>
           ) : (
             needsPlatform && (
@@ -254,7 +254,7 @@ export function LibraryEntryEditor({
           {entry.notificationsEnabled && unavailablePreferredSource && (
             <p className="mono-sm mt-1 mb-0 text-faint">
               Paused while {unavailablePreferredSource.name} is unavailable. Choose another preferred
-              source or Automatic to get notifications from it instead.
+              source or Automatic to resume notifications.
             </p>
           )}
           {entry.notificationsEnabled && emailsOff && (
@@ -272,7 +272,7 @@ export function LibraryEntryEditor({
             {entry.importedSources.map((source) => (
               <li className="flex list-none items-baseline justify-between gap-3 text-sm" key={source.id}>
                 <span className="min-w-0 text-muted">
-                  {source.name} <span className="mono-sm text-faint">· not supported, never checked</span>
+                  {source.name} <span className="mono-sm text-faint">· not supported for release checks</span>
                 </span>
                 <Button
                   className="mono-sm"
@@ -307,8 +307,7 @@ export function LibraryEntryEditor({
           title={`Remove ${entry.item.title}?`}
         >
           <p className="m-0">
-            Its list, progress and notification choices go with it. Your rating and review stay on the
-            title.
+            Removing the title clears its list, progress and notification settings. Your rating and review stay.
           </p>
         </ConfirmDialog>
       )}

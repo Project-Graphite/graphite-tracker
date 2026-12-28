@@ -1,6 +1,6 @@
 # Data model
 
-The data model is the PostgreSQL schema defined in `app/server/prisma/schema.prisma`, with migrations in `app/server/prisma/migrations/`.
+PostgreSQL schema defined in `app/server/prisma/schema.prisma`, with migrations in `app/server/prisma/migrations/`.
 
 Prisma enumerations store lower-case values in the database (for example `IN_PROGRESS` is stored as `in_progress`). Identifiers are UUIDs. Tables use snake_case names.
 

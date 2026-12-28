@@ -51,7 +51,7 @@ export function ReviewEditor({
           body: JSON.stringify({ rating, title, body, containsSpoilers, visibility }),
         }),
       );
-    }, 'Could not save your review');
+    }, "Couldn't save your review");
   }
 
 
@@ -102,7 +102,7 @@ export function ReviewEditor({
         />
       </div>
       <p className="mono-sm m-0 text-faint">
-        Ratings count toward the site average. Public reviews appear on this title for everyone.
+        Ratings count toward the site average. Public reviews appear on the title for everyone.
       </p>
       {preview && auth.user && (
         <div className="rounded-xl border border-line px-5">
@@ -149,7 +149,7 @@ export function ReviewEditor({
           }}
           title="Delete your rating and review?"
         >
-          <p className="m-0">They are removed from this title, your profile and the site average.</p>
+          <p className="m-0">Your rating and review disappear from the title and your profile. Your rating no longer counts towards the site average.</p>
         </ConfirmDialog>
       )}
     </form>

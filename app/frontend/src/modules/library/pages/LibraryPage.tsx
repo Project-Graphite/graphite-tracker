@@ -133,7 +133,7 @@ export function LibraryPage() {
           <section className="fade-in mt-9">
             <p className="mono-sm mt-0 mb-5 text-faint">{countLabel(library.data.totalResults, 'title')}</p>
             {library.data.results.length === 0 ? (
-              <EmptyState title={filtered ? 'Nothing matches these filters' : 'Your library is empty'}>
+              <EmptyState title={filtered ? 'Nothing matches the filters' : 'Library is empty'}>
                 <p className="mt-2 text-muted">
                   {filtered ? 'Try another search or list.' : 'Discover a title and add it to a list.'}
                 </p>

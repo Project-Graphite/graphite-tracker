@@ -1,6 +1,6 @@
 # Deployment
 
-Deployment of Graphite Tracker is a single Node image that serves the built React app and the REST API, connected to PostgreSQL and Redis.
+Graphite Tracker deploys as a single Node image serving the built React app and REST API, backed by PostgreSQL and Redis.
 
 ## Image
 

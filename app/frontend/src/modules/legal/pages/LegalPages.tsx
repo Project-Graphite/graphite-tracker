@@ -30,52 +30,31 @@ export function PrivacyPage() {
       <section>
         <h2>What is stored</h2>
         <p>
-          Your email address, handle, display name, optional bio, time zone and a salted hash of your
-          password; the titles in your library with their list, progress, platforms, source
-          preferences and notification choices; your ratings, reviews and reports; and a record of
-          library and review activity. Each signed-in device holds a sign-in cookie that scripts
-          cannot read; the server keeps only a hash of it, and it stops working after 30 days.
+          We store your email address, handle, display name, optional bio, time zone and a salted password hash. For each library title, we keep its list, progress, platforms, source preferences and notification settings. We also keep ratings, reviews, reports and a record of library and review activity. Each signed-in device stores a cookie that scripts cannot read. It expires after 30 days. The server keeps only its hash.
         </p>
         <p>
-          Your email address receives verification links and password resets. Those links expire,
-          and the server keeps only a hash of each. Release emails are sent only after you turn them
-          on in <MuiLink component={Link} to="/settings/notifications" underline="always">notification settings</MuiLink>,
-          at most once a day, and each has a link that stops them without signing in. Records of sent
-          release notifications are deleted after 90 days.
+          We email you verification and password reset links. They expire, and the server stores only a hash of each link. We send release emails at most once a day and only if you enable them in <MuiLink component={Link} to="/settings/notifications" underline="always">notification settings</MuiLink>. Each email includes an unsubscribe link that works without signing in. We delete sent release notification records after 90 days.
         </p>
         <p>
-          A Mihon or AniYomi backup is read once and discarded. Titles, progress, tracker
-          status and source links are kept for seven days so you can review the import. Source names
-          and links of the titles you import stay with your library.
+          We read your Mihon or AniYomi backup once and discard it. We keep titles, progress, tracker status and source links for seven days for review. Source names and links for imported titles stay in your library.
         </p>
       </section>
       <section>
         <h2>What is public</h2>
         <p>
-          Nothing, until you choose. Profiles start private and show only your display name. You
-          decide in <MuiLink component={Link} to="/settings" underline="always">settings</MuiLink> whether your profile
-          and each of its sections are public, and every change applies to earlier activity too.
-          A title you hide from your profile stays out of every profile section and count.
-          A review you mark as public appears on its title with your display name and a link to
-          your profile.
+          Private profiles show only your display name by default. In <MuiLink component={Link} to="/settings" underline="always">settings</MuiLink>, you choose whether to make your profile and each section public. Changes also apply to past activity. Hidden titles never appear in profile sections or counts. Public reviews appear on title pages with your display name and a link to your profile.
         </p>
       </section>
       <section>
         <h2>Other services</h2>
         <p>
-          The server looks titles up at TMDB, AniList, MangaUpdates, MangaDex, IGDB and RAWG
-          without sending anything about you. Posters and artwork load straight from those
-          services, so they see your browser's request like any other image on the web. There are
-          no ads, analytics or tracking cookies.
+          The server searches TMDB, AniList, MangaUpdates, MangaDex, IGDB and RAWG without sending information about you. Your browser loads posters and artwork directly from those services, so they see the image requests. There are no ads, analytics or tracking cookies.
         </p>
       </section>
       <section>
         <h2>Moderation</h2>
         <p>
-          Administrators can see every profile, profile section and review, public or private, along
-          with reports and account names, handles and email addresses, to deal with abuse. Private
-          profiles and reviews are shown to them marked as private. One system manager, appointed
-          on the server itself, chooses the administrators.
+          To deal with abuse, administrators can see all profiles, sections and reviews, including private ones, plus reports, account names, handles and email addresses. Private profiles and reviews are labelled private. One system manager appointed on the server chooses the administrators.
         </p>
       </section>
       <section>
@@ -85,7 +64,7 @@ export function PrivacyPage() {
           hidden by a moderator can be edited but not removed. In{' '}
           <MuiLink component={Link} to="/settings/account" underline="always">account settings</MuiLink> you can download
           your account details, library, ratings, reviews, reports and activity as a file, and delete
-          your account, which removes your library, ratings, reviews, reports and activity for good.
+          your account, which permanently removes your library, ratings, reviews, reports and activity.
         </p>
       </section>
     </LegalPage>
@@ -112,10 +91,7 @@ export function TermsPage() {
       <section>
         <h2>Reviews</h2>
         <p>
-          Write your own words. Do not post harassment, hate, spam, personal information about
-          others or anything illegal, and mark reviews that reveal plot points as containing
-          spoilers. Administrators may hide reviews and deactivate accounts that break these
-          rules.
+          Write in your own words and mark plot spoilers. Do not post harassment, hate, spam, personal information about others or anything illegal. Administrators may hide reviews and deactivate accounts that break these rules.
         </p>
       </section>
       <section>
@@ -146,8 +122,7 @@ export function CreditsPage() {
           <img alt="The Movie Database (TMDB)" className="h-5" src="/tmdb.svg" />
         </a>
         <p>
-          Movie and TV data and artwork come from TMDB, and anime data too when you choose TMDB as a
-          source. This product uses the TMDB API but is not endorsed or certified by TMDB.
+          TMDB provides movie and TV data and artwork, plus anime data if selected as a source. This product uses the TMDB API but is not endorsed or certified by TMDB.
         </p>
       </section>
       <section>

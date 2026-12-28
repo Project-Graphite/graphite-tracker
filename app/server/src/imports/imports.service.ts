@@ -66,7 +66,7 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
       where: { state: ImportState.PARSING },
       data: {
         state: ImportState.FAILED,
-        error: 'The server restarted while reading this backup. Upload it again.',
+        error: 'Server restarted while reading the backup. Upload it again.',
       },
     });
     await this.prisma.importBatch.updateMany({
@@ -279,14 +279,14 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
       where: { batchId: id, match: ImportMatch.SUGGESTED, decision: null },
     });
     if (undecided > 0) {
-      throw new BadRequestException('Accept or skip every suggested match before applying');
+      throw new BadRequestException('Accept or skip each suggestion before applying the import.');
     }
     const started = await this.prisma.importBatch.updateMany({
       where: { id, state: ImportState.READY },
       data: { state: ImportState.APPLYING, conflictPolicy },
     });
     if (started.count === 0) {
-      throw new BadRequestException('This import is not ready for review');
+      throw new BadRequestException('Import not ready for review');
     }
     this.inBackground(this.applyAccepted(userId, id, conflictPolicy));
     return this.detail(userId, id);
@@ -295,7 +295,7 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
   async remove(userId: string, id: string) {
     const batch = await this.owned(userId, id);
     if (workingStates.includes(batch.state)) {
-      throw new BadRequestException('Wait until this import finishes before deleting it');
+      throw new BadRequestException('Wait until the import finishes before deleting it');
     }
     await this.prisma.importBatch.delete({ where: { id } });
   }
@@ -364,7 +364,7 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
       });
       const timer = setTimeout(() => {
         void worker.terminate();
-        reject(new Error('Reading the backup took too long'));
+        reject(new Error('Reading the backup timed out. Upload it again.'));
       }, parseTimeoutMs);
       worker.once('message', (result: { backup?: ParsedBackup; error?: string }) => {
         clearTimeout(timer);
@@ -377,7 +377,7 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
         reject(
           new Error(
             error.code === 'ERR_WORKER_OUT_OF_MEMORY'
-              ? 'The backup needs more memory than an import may use'
+              ? 'Backup too large'
               : 'The backup could not be read',
           ),
         );
@@ -448,7 +448,7 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
         where: { id: batchId, state: ImportState.APPLYING },
         data: {
           state: ImportState.READY,
-          error: `Applying stopped: ${error instanceof Error ? error.message : 'unknown error'}. Apply again to continue.`,
+          error: `Import paused (${error instanceof Error ? error.message : 'unknown error'}). Select Apply import to continue.`,
         },
       });
     }
@@ -658,7 +658,7 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
   private async ready(userId: string, id: string) {
     const batch = await this.owned(userId, id);
     if (batch.state !== ImportState.READY) {
-      throw new BadRequestException('This import is not ready for review');
+      throw new BadRequestException('Import not ready for review');
     }
     return batch;
   }

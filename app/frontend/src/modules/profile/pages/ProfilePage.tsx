@@ -341,12 +341,12 @@ export function ProfilePage() {
       {data.privateSections && (
         <Alert className="mt-5 max-w-3xl" severity="info">
           {data.isPublic
-            ? 'You see every section because you are an administrator. Sections marked private are hidden from everyone else.'
-            : 'This profile is private. You see it because you are an administrator; everyone else sees only the display name.'}
+            ? 'Administrators see all sections, including private ones.'
+            : 'Private profile, visible to you as an administrator. Public visitors see only the display name.'}
         </Alert>
       )}
       {!data.isPublic && !data.privateSections ? (
-        <p className="mt-6 text-muted">This profile is private.</p>
+        <p className="mt-6 text-muted">Private profile</p>
       ) : (
         <>
           {data.bio && <p className="mt-5 max-w-2xl whitespace-pre-line text-muted">{data.bio}</p>}
@@ -374,7 +374,7 @@ export function ProfilePage() {
             </>
           ) : (
             !data.statistics && (
-              <p className="mt-8 text-muted">Nothing on this profile is public yet.</p>
+              <p className="mt-8 text-muted">Nothing public yet</p>
             )
           )}
         </>

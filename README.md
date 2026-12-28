@@ -5,19 +5,15 @@
 <p align="center">One library for what you watch, read and play.<br>Live at <a href="https://graphite-tracker.project-graphite.com">graphite-tracker.project-graphite.com</a>.</p>
 
 <p align="center">
-  <img src=".images/home.png" width="900" alt="The Graphite Tracker home page, with one search box for every medium and a row of recent movies">
+  <img src=".images/tour.webp" width="900" alt="A tour of Graphite Tracker: browsing recent movies and shows, searching for Dune, opening its page and looking through games">
 </p>
 
-It began as a placeholder, a page that existed only to prove that our pipeline could deploy something. Then I gave it a
-job: everything I watch, read and play, in one list.
+It began as a page that only had to prove our pipeline could deploy something. Then I gave it a job: everything I watch,
+read and play, in one list.
 
-I thought the hard part would be the code. It was the data. I asked one source for popular TV and got talk shows and the
-news. I added an adult filter and it hid Dandadan. In the end I measured what each source really returns, category by
-category, before trusting any of them.
-
-The honest ending is that I don't really use it. But I built it, it's live, and I plan to go back to it. The longer
-version is in [Graphite Story](https://project-graphite.com/amr/blog/graphite-story), and the details are in
-[the docs](docs/README.md).
+I measured what each source really returns, category by category, so movies, TV shows, anime, manga, manhwa and games each
+come from a source that suits them. Read the story in
+[Graphite Story](https://project-graphite.com/amr/blog/graphite-story), or see [the docs](docs/README.md).
 
 ## What it does
 
@@ -27,7 +23,7 @@ version is in [Graphite Story](https://project-graphite.com/amr/blog/graphite-st
 - Rate and review what you finish, and keep your profile private or make it public.
 - Release notifications and optional email digests for titles that are still coming out.
 - Import Mihon and AniYomi backups.
-- Adult content is hidden by default; each reader can allow it, and the system manager can turn it off for the whole site.
+- Adult content is hidden by default; each user can allow it, and the system manager can turn it off for the whole site.
 - Moderation tools for administrators and one system manager.
 
 ## How it works
@@ -47,7 +43,7 @@ The server fetches titles from the metadata sources, caches them in Redis and ke
 
 ![Search results for "dune"](.images/search.png)
 
-Search any title, or paste a link from a source.
+Search for any title, or paste a link from a supported source.
 
 ![Title page for Dune](.images/title.png)
 
@@ -92,7 +88,9 @@ cp .env.production.example .env.production   # then fill it in
 docker compose --env-file .env.production -f compose.prod.yaml up -d --build
 ```
 
-Compose refuses to start until `APP_URL`, `POSTGRES_PASSWORD`, `AUTH_ACCESS_TOKEN_SECRET`, `EMAIL_HOST` and `DEFAULT_FROM_EMAIL` are set. Generate the two secrets with `openssl rand -hex 32`; the database password goes into a connection URL, so keep it to letters and numbers. PostgreSQL stores that password the first time it starts, so changing it later needs an `ALTER USER` too.
+Compose requires `APP_URL`, `POSTGRES_PASSWORD`, `AUTH_ACCESS_TOKEN_SECRET`, `EMAIL_HOST` and `DEFAULT_FROM_EMAIL` to be set. Generate `POSTGRES_PASSWORD` and `AUTH_ACCESS_TOKEN_SECRET` with `openssl rand -hex 32`.
+
+Use only letters and numbers for `POSTGRES_PASSWORD` because it is embedded in a connection URL. PostgreSQL stores this password on first start, so changing it later also requires running `ALTER USER`.
 
 Create and verify your own account first, then appoint yourself system manager:
 
@@ -108,7 +106,7 @@ docker compose --env-file .env.production -f compose.prod.yaml exec app npm run 
 | `invite` | Only the addresses in `INVITED_EMAILS` |
 | `closed` | None |
 
-Until one account has been verified, sign-up is open in every mode, so make yours before you share the address. After changing `.env.production`, run the `up` command again. To update, pull the new code and run it too; database migrations apply at start.
+Sign-up stays open in every mode until the first account is verified, so create and verify your account before sharing the URL. To apply `.env.production` changes or update after `git pull`, run the `docker compose` command again. Pending database migrations run automatically on startup.
 
 ## Project layout
 

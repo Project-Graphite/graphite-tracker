@@ -74,13 +74,13 @@ export function SearchPage() {
 
   return (
     <div className="page-enter">
-      <p className="eyebrow">Every medium</p>
+      <p className="eyebrow">All categories</p>
       <h1 className="page-title">{query.length >= 2 ? `Results for “${query}”` : 'Search'}</h1>
       <form className="mt-8 grid max-w-3xl gap-3 sm:grid-cols-[1fr_auto]" key={query} noValidate onSubmit={submit} role="search">
         <MuiTextField
           defaultValue={query}
           name="query"
-          placeholder="Search every medium"
+          placeholder="Search all titles"
           size="small"
           slotProps={{
             htmlInput: {
@@ -107,7 +107,7 @@ export function SearchPage() {
         ))
       ) : (
         <div className="mt-10">
-          <EmptyState title="Search every medium">
+          <EmptyState title="Search all titles">
             <p className="mt-2 mb-0 text-muted">Enter at least two characters of a title.</p>
           </EmptyState>
         </div>

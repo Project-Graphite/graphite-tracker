@@ -1,6 +1,6 @@
 # Library
 
-The library is a reader's personal list of tracked titles, each with a state, progress and per-entry settings.
+The library is a user's personal list of tracked titles, each with a state, progress and per-entry settings.
 
 ## Entries
 
@@ -29,7 +29,7 @@ State changes are recorded as status events and feed the profile activity list. 
 | `platforms` | array of strings | At most 50 items of 1 to 80 characters |
 | `notificationsEnabled` | boolean | Follows release updates for the entry. See [Notifications](notifications.md). |
 | `isPrivate` | boolean | Hides the entry from other viewers. Administrators can still see it. |
-| `preferredSource` | source key or null | 2 to 30 characters. Overrides the reader's source preferences for this entry. |
+| `preferredSource` | source key or null | 2 to 30 characters. Overrides the user's source preferences for this entry. |
 
 Entries are updated with `PATCH /library/:id` and removed with `DELETE /library/:id`.
 
@@ -37,7 +37,7 @@ Entries are updated with `PATCH /library/:id` and removed with `DELETE /library/
 
 `GET /library` returns 24 entries per page. Filters: `category`, `state`, `query` (1 to 100 characters) and `page` (1 to 10,000). `sort` is `updated` (default), `title` or `release`.
 
-`GET /library/lookup?refs=` takes up to 100 comma-separated `source:externalId` references and returns the reader's entries for those titles. References without both parts are ignored.
+`GET /library/lookup?refs=` takes up to 100 comma-separated `source:externalId` references and returns the user's entries for those titles. References without both parts are ignored.
 
 ## Imported source references
 

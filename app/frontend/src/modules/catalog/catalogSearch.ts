@@ -40,7 +40,7 @@ export function useCatalogSearch() {
         ),
       );
     } catch (reason) {
-      setError(errorMessage(reason, 'This link is not from a supported source'));
+      setError(errorMessage(reason, 'Unsupported source link'));
     } finally {
       setOpening(false);
     }

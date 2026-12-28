@@ -43,7 +43,7 @@ function SiteFooter() {
         </div>
       )}
       <div className="flex flex-wrap justify-between gap-x-6 gap-y-3">
-        <span>Track stories across every medium.</span>
+        <span>Track what you watch, read and play.</span>
         <nav aria-label="About" className="flex gap-5">
           <Link className="text-faint no-underline hover:text-ink" to="/privacy">
             privacy
@@ -101,7 +101,7 @@ export function Shell() {
       await auth.logout();
       navigate('/');
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not sign out'));
+      setError(errorMessage(reason, "Couldn't sign out"));
     }
   }
 

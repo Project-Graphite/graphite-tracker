@@ -286,7 +286,7 @@ export class ProfilesService {
   private async section(handle: string, section: Section, viewer?: AuthenticatedUser) {
     const owner = await this.owner(handle, viewer);
     if (!owner.admin && (!owner.privacy.isPublic || !owner.privacy[section])) {
-      throw new NotFoundException('This part of the profile is private');
+      throw new NotFoundException('Private profile section');
     }
     return owner;
   }

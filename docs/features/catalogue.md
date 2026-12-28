@@ -43,7 +43,7 @@ A request uses the connector in this order of precedence:
 
 A request for a disabled connector, or one that does not cover the category, returns `404` with `No enabled connector supports this category`.
 
-For library entries, each reader can disable a source, set a global preferred source and set a preferred source per category (`/sources` endpoints). An entry resolves its source from, in order: the entry's own preferred source, the category preference, the global preference, then the first enabled source the title has. A catalogue item holds entries from several sources, so an entry keeps working when the reader changes source.
+For library entries, each user can disable a source, set a global preferred source and set a preferred source per category (`/sources` endpoints). Each entry resolves its source in order: entry preference, category preference, global preference, then the first enabled source for the title. Because a catalogue item can link to multiple sources, library entries keep working when a user switches sources.
 
 ## Caching and resilience
 
@@ -57,8 +57,8 @@ Connector responses are cached in Redis with a fresh window and a stale window.
 | Details | 1 hour | 7 days |
 | Genres | 24 hours | 7 days |
 
-When a source fails, the stale entry is served. Outbound requests go through a shared HTTP service that allows only `https` requests to a connector's own domains, retries transient failures (up to three attempts on `429`, `500`, `502`, `503` and `504`), queues requests, limits each response to 5 MiB, times out after 8 seconds and opens a circuit for 30 seconds after five consecutive failures.
+When a source fails, cached stale data is served. Outbound requests go through a shared HTTP service restricted to `https` on each connector's own domains, with request queuing, an 8-second timeout and a 5 MiB response limit. It retries transient errors (`429`, `500`, `502`, `503`, `504`) up to three times and opens a circuit breaker for 30 seconds after five consecutive failures.
 
 ## Adult content
 
-Adult titles are hidden by default. Hiding applies to search, browse and details results. A reader can allow adult content in settings, and the system manager can turn it off for the whole site, which overrides every reader. Details of an adult title for a viewer who has not allowed it return `404` with `This title is not available`. Titles that the application classifies as LGBTQ content are filtered out of search and browse results and returned as not available by the details endpoint, for every viewer.
+Adult titles are hidden by default across search, browse and details results. Users can enable adult content in settings, and the system manager can turn it off for the whole site, overriding individual settings. Details of an adult title for a viewer who has not allowed it return `404` with `This title is not available`. Titles classified as LGBTQ content are filtered out of search and browse results and return `404` from the details endpoint for every viewer.

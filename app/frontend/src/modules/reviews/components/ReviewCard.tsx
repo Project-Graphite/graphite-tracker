@@ -25,7 +25,7 @@ function ReportDialog({ onClose, review }: { onClose: () => void; review: Public
       });
       setSent(true);
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not send the report'));
+      setError(errorMessage(reason, "Couldn't send report"));
     } finally {
       setBusy(false);
     }
@@ -35,7 +35,7 @@ function ReportDialog({ onClose, review }: { onClose: () => void; review: Public
     <Dialog eyebrow="Report review" onClose={onClose} title={`Review by ${review.author.displayName}`}>
       {sent ? (
         <div className="mt-6 grid gap-5">
-          <p className="m-0 text-muted">Thanks. A moderator will look at this review.</p>
+          <p className="m-0 text-muted">Thanks. A moderator will check the review.</p>
           <Button className="justify-self-end" onClick={onClose} variant="primary">
             Done
           </Button>
@@ -43,7 +43,7 @@ function ReportDialog({ onClose, review }: { onClose: () => void; review: Public
       ) : (
         <form className="mt-6 grid gap-5" onSubmit={(event) => void report(event)}>
           <fieldset className="m-0 grid gap-2 border-0 p-0">
-            <FormLabel className="mb-2" component="legend">What is wrong with it?</FormLabel>
+            <FormLabel className="mb-2" component="legend">Why are you reporting this review?</FormLabel>
             {Object.entries(reportReasons).map(([value, label]) => (
               <Radio
                 checked={reason === value}
@@ -122,7 +122,7 @@ export function ReviewCard({ item, review }: { item?: ItemSummary; review: Publi
           className="mt-3"
           severity="info"
         >
-          This review contains spoilers.
+          Contains spoilers
         </Alert>
       )}
       {reporting && <ReportDialog onClose={() => setReporting(false)} review={review} />}
