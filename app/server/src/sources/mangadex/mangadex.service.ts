@@ -128,7 +128,7 @@ export class MangaDexService {
     ]);
     const item = this.normalize(response.data);
     if (item.category !== category) {
-      throw new NotFoundException('MangaDex title does not match this category');
+      throw new NotFoundException('MangaDex title does not match the category');
     }
     const people = (type: string) =>
       response.data.relationships
@@ -219,12 +219,12 @@ export class MangaDexService {
         selectedOrder,
       )
     ) {
-      throw new BadRequestException('Sort does not match this media category');
+      throw new BadRequestException('Sort does not match the media category');
     }
     const tags = await this.tags(filters.adult);
     const tag = filters.genre ? tags.genres.get(filters.genre.toLowerCase()) : undefined;
     if (filters.genre && !tag) {
-      throw new BadRequestException('Genre does not match this media category');
+      throw new BadRequestException('Genre does not match the media category');
     }
     const response = await this.request<MangaDexList>('/manga', {
       limit: '20',

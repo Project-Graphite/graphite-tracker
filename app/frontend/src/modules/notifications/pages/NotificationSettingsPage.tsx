@@ -25,7 +25,7 @@ export function NotificationSettingsPage() {
       });
       preferences.mutate(() => next);
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not save your notification settings'));
+      setError(errorMessage(reason, "Couldn't save your notification settings"));
     } finally {
       setBusy(false);
     }

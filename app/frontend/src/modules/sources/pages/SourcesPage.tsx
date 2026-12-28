@@ -21,7 +21,7 @@ export function SourcesPage() {
       });
       settings.mutate(() => next);
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not update sources'));
+      setError(errorMessage(reason, "Couldn't update sources"));
     }
   }
 
@@ -58,7 +58,7 @@ export function SourcesPage() {
               <span>
                 <span className="block text-lg font-medium">{source.displayName}</span>
                 <span className="mono-sm text-faint">
-                  {source.available ? (source.enabled ? 'enabled' : 'disabled') : 'not configured on this server'}
+                  {source.available ? (source.enabled ? 'enabled' : 'disabled') : 'not configured on the server'}
                 </span>
               </span>
               <Checkbox

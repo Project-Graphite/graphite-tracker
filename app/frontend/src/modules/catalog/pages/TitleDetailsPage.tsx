@@ -44,7 +44,7 @@ function LibraryPanel({
           </Placeholder>
         ) : !auth.user ? (
           <p className="m-0 text-sm text-muted">
-            <MuiLink component={Link} to="/login" underline="always">Sign in</MuiLink> to track this title.
+            <MuiLink component={Link} to="/login" underline="always">Sign in</MuiLink> to track the title.
           </p>
         ) : lookup.error ? (
           <Alert severity="error">{lookup.error}</Alert>
@@ -152,7 +152,7 @@ export function TitleDetailsPage() {
             <EmptyState title="Title not found">
               <p className="mt-2 mb-0 text-muted">
                 {site.data?.adultContentEnabled === false ? (
-                  'This title is not available on Graphite Tracker.'
+                  'Title unavailable on Graphite Tracker'
                 ) : (
                   <>
                     This title is not available on Graphite Tracker. It may be adult content hidden by your{' '}
@@ -174,7 +174,7 @@ export function TitleDetailsPage() {
     <article className="page-enter">
       {back}
       {item.stale && (
-        <Alert className="mt-5" severity="info">This source is unavailable. Showing saved details.</Alert>
+        <Alert className="mt-5" severity="info">Source unavailable. Showing saved details.</Alert>
       )}
       {item.backdropUrl && (
         <div

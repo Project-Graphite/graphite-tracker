@@ -163,7 +163,7 @@ function SitePanel() {
       });
       site.mutate(() => next);
     } catch (reason) {
-      setSourceError(errorMessage(reason, 'Could not change the default source'));
+      setSourceError(errorMessage(reason, "Couldn't change default source"));
     }
   }
 
@@ -171,7 +171,7 @@ function SitePanel() {
     <div className="fade-in grid max-w-3xl gap-3">
       <Toggle
         checked={site.data.adultContentEnabled}
-        description="Turning this off hides adult titles from search, discovery, imports and title pages for everyone. It also hides the personal setting."
+        description="Turning it off hides adult titles from search, discovery, imports and title pages for everyone, and hides the personal setting."
         label="Allow adult content"
         onChange={setConfirming}
       />
@@ -199,7 +199,7 @@ function SitePanel() {
       <section className="mt-8">
         <h2 className="m-0 text-xl font-medium">Default sources</h2>
         <p className="mt-2 text-sm text-muted">
-          These apply when someone has no preferred source, including on the home page and during imports.
+          Used when someone has no preferred source, including on the home page and during imports.
         </p>
         {sourceError && <Alert className="mt-4" severity="error">{sourceError}</Alert>}
         {sources.error && <Alert className="mt-4" severity="error">{sources.error}</Alert>}
@@ -303,7 +303,7 @@ export function AdminPage() {
       await auth.request(target, { method: 'PATCH', body: JSON.stringify(body) });
       reload();
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not save this change'));
+      setError(errorMessage(reason, "Couldn't save change"));
     }
   }
 

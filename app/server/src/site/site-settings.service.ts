@@ -45,7 +45,7 @@ export class SiteSettingsService {
 
   async setDefaultSource(category: CatalogCategory, key: string) {
     if (!this.connectors.list(category).some((source) => source.key === key && source.enabled)) {
-      throw new BadRequestException('This source is not available for this category');
+      throw new BadRequestException('Source unavailable for the category');
     }
     const stored = await this.stored();
     const source = await this.prisma.sourceRecord.findUniqueOrThrow({ where: { key } });

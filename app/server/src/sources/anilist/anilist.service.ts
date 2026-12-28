@@ -238,20 +238,20 @@ export class AniListService {
       filters.sort &&
       !['TRENDING_DESC', 'POPULARITY_DESC', 'SCORE_DESC', 'START_DATE_DESC'].includes(filters.sort)
     ) {
-      throw new BadRequestException('Sort does not match this media category');
+      throw new BadRequestException('Sort does not match the media category');
     }
     const status = filters.status?.toUpperCase();
     if (
       status &&
       !['RELEASING', 'FINISHED', 'NOT_YET_RELEASED', 'CANCELLED', 'HIATUS'].includes(status)
     ) {
-      throw new BadRequestException('Status does not match this media category');
+      throw new BadRequestException('Status does not match the media category');
     }
     const genre = filters.genre
       ? (await this.genres()).find((name) => name.toLowerCase() === filters.genre?.toLowerCase())
       : undefined;
     if (filters.genre && !genre) {
-      throw new BadRequestException('Genre does not match this media category');
+      throw new BadRequestException('Genre does not match the media category');
     }
     const { Page: result } = await this.request<{
       Page: { pageInfo: { total: number; lastPage: number }; media: AniListMedia[] };

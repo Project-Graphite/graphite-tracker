@@ -19,7 +19,7 @@ function NotificationPanel({ close }: { close: () => void }) {
       await inbox.markRead();
       recent.reload();
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not mark your notifications as read'));
+      setError(errorMessage(reason, "Couldn't mark your notifications as read"));
     }
   }
 
@@ -36,7 +36,7 @@ function NotificationPanel({ close }: { close: () => void }) {
       <div className="max-h-[min(26rem,60dvh)] overflow-y-auto overscroll-contain [scrollbar-gutter:stable]">
         {(error || inbox.checkFailed) && (
           <Alert className="m-3" severity="error">
-            {error || 'Could not check for new notifications. Trying again in a minute.'}
+            {error || 'Notification check failed. Trying again in a minute.'}
           </Alert>
         )}
         {recent.error ? (

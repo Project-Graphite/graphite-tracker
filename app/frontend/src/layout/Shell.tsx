@@ -101,7 +101,7 @@ export function Shell() {
       await auth.logout();
       navigate('/');
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not sign out'));
+      setError(errorMessage(reason, "Couldn't sign out"));
     }
   }
 

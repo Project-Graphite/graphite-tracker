@@ -301,7 +301,7 @@ export class LibraryService {
       select: { id: true },
     });
     if (!source) {
-      throw new BadRequestException('Choose a source linked to this title.');
+      throw new BadRequestException('Choose a source linked to the title.');
     }
     return source.id;
   }
@@ -334,7 +334,7 @@ export class LibraryService {
           input.completionPercentage !== undefined ||
           input.platforms !== undefined));
     if (invalid) {
-      throw new BadRequestException('Progress does not match this media category');
+      throw new BadRequestException('Progress does not match the media category');
     }
     if (category === MediaCategory.GAME && input.platforms) {
       const availablePlatforms = Array.isArray(itemMetadata.platforms)
@@ -347,7 +347,7 @@ export class LibraryService {
         input.platforms.some((platform) => !availablePlatforms.includes(platform))
       ) {
         throw new BadRequestException(
-          'Selected platform is not available for this game',
+          'Selected platform unavailable for the game',
         );
       }
     }

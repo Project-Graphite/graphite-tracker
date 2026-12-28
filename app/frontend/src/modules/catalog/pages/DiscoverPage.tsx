@@ -370,7 +370,7 @@ export function DiscoverPage({
           <section className="fade-in mt-10">
             {results.data.stale && (
               <Alert className="mb-5" severity="info">
-                The source is unavailable. Showing the latest saved results.
+                Source unavailable. Showing latest saved results.
               </Alert>
             )}
             <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
@@ -383,7 +383,7 @@ export function DiscoverPage({
               </h2>
             </div>
             {results.data.results.length === 0 ? (
-              <EmptyState title={results.data.totalPages > 1 ? 'Nothing on this page' : 'No titles found'}>
+              <EmptyState title={results.data.totalPages > 1 ? 'Nothing here' : 'No titles found'}>
                 <p className="mt-2 mb-0 text-muted">
                   {results.data.totalPages > 1
                     ? 'Try the next page or broaden your filters. Filters apply to one page at a time.'

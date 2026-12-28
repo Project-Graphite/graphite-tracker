@@ -176,7 +176,7 @@ export function LibraryEntryEditor({
           body: JSON.stringify(input),
         }),
       );
-    }, 'Could not update this title');
+    }, "Couldn't update title");
 
   const removeImportedSource = (referenceId: string) =>
     void send(async () => {
@@ -187,7 +187,7 @@ export function LibraryEntryEditor({
         ...entry,
         importedSources: entry.importedSources.filter((source) => source.id !== referenceId),
       });
-    }, 'Could not remove this source');
+    }, "Couldn't remove source");
 
 
   return (
@@ -242,7 +242,7 @@ export function LibraryEntryEditor({
           />
           {!entry.item.releasing ? (
             <p className="mono-sm mt-1 mb-0 text-faint">
-              This title has no further releases to track.
+              No further releases to track
             </p>
           ) : (
             needsPlatform && (
@@ -307,7 +307,7 @@ export function LibraryEntryEditor({
           title={`Remove ${entry.item.title}?`}
         >
           <p className="m-0">
-            Removing this title clears its list, progress and notification settings. Your rating and review stay on the title.
+            Removing the title clears its list, progress and notification settings. Your rating and review stay.
           </p>
         </ConfirmDialog>
       )}

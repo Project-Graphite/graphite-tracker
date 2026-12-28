@@ -43,7 +43,7 @@ function NotificationRow({
         onOpen?.();
         void inbox
           .markRead(notification)
-          .catch(() => show({ message: 'Could not mark the notification as read' }));
+          .catch(() => show({ message: "Couldn't mark notification as read" }));
       }}
       to={href}
     >

@@ -51,7 +51,7 @@ export function ReviewEditor({
           body: JSON.stringify({ rating, title, body, containsSpoilers, visibility }),
         }),
       );
-    }, 'Could not save your review');
+    }, "Couldn't save your review");
   }
 
 
@@ -102,7 +102,7 @@ export function ReviewEditor({
         />
       </div>
       <p className="mono-sm m-0 text-faint">
-        Ratings count toward the site average. Public reviews appear on this title for everyone.
+        Ratings count toward the site average. Public reviews appear on the title for everyone.
       </p>
       {preview && auth.user && (
         <div className="rounded-xl border border-line px-5">

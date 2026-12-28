@@ -30,7 +30,7 @@ export class UnsubscribeTokensService {
     try {
       return this.jwt.verify<UnsubscribeScope & { sub: string }>(token, { secret: this.secret });
     } catch {
-      throw new BadRequestException('This unsubscribe link is invalid or expired. Manage release emails in notification settings.');
+      throw new BadRequestException('Unsubscribe link invalid or expired. Manage release emails in notification settings.');
     }
   }
 }

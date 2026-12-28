@@ -36,7 +36,7 @@ export function UnsubscribePage() {
         ),
       );
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not unsubscribe'));
+      setError(errorMessage(reason, 'Unsubscribe failed'));
     } finally {
       setBusy(false);
     }
@@ -45,12 +45,12 @@ export function UnsubscribePage() {
   return (
     <section className="form-panel page-enter">
       <p className="eyebrow">Release emails</p>
-      <h1 className="page-title">{result ? 'Unsubscribed' : 'Stop these emails?'}</h1>
+      <h1 className="page-title">{result ? 'Unsubscribed' : 'Stop emails?'}</h1>
       {result ? (
         <p className="mt-5 text-muted">{outcome(result)}</p>
       ) : (
         <>
-          <p className="mt-5 text-muted">Select Unsubscribe to stop these release emails.</p>
+          <p className="mt-5 text-muted">Select Unsubscribe to stop release emails.</p>
           {error && <Alert severity="error">{error}</Alert>}
           <Button className="mt-6" disabled={busy} onClick={() => void unsubscribe()} variant="primary">
             {busy ? 'Unsubscribing…' : 'Unsubscribe'}

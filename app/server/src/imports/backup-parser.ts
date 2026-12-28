@@ -138,7 +138,7 @@ export function parseBackup(file: Buffer): ParsedBackup {
     throw new BackupError('The backup is larger than 50 MiB');
   }
   if (file[0] !== 0x1f || file[1] !== 0x8b) {
-    throw new BackupError('This is not a gzipped Mihon or AniYomi backup');
+    throw new BackupError('Not a gzipped Mihon or AniYomi backup');
   }
   let payload: Buffer;
   try {
@@ -147,7 +147,7 @@ export function parseBackup(file: Buffer): ParsedBackup {
     throw new BackupError(
       error instanceof RangeError
         ? 'The backup is larger than 200 MiB once decompressed'
-        : 'The backup could not be decompressed',
+        : 'Backup decompression failed',
     );
   }
   const signature = payload.subarray(0, 4).toString('hex');
@@ -162,7 +162,7 @@ export function parseBackup(file: Buffer): ParsedBackup {
       longs: String,
     }) as DecodedBackup;
   } catch {
-    throw new BackupError('The backup is corrupt or is not a Mihon or AniYomi backup');
+    throw new BackupError('Backup corrupt or not a Mihon or AniYomi backup');
   }
   const sources = new Map(
     [

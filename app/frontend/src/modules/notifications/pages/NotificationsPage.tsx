@@ -21,7 +21,7 @@ export function NotificationsPage() {
       await inbox.markRead();
       notifications.reload();
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not mark your notifications as read'));
+      setError(errorMessage(reason, "Couldn't mark your notifications as read"));
     }
   }
 

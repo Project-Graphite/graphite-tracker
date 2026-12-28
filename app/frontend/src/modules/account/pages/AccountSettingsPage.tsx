@@ -61,7 +61,7 @@ export function AccountSettingsPage() {
       const next = await auth.request<Me>('/me', { method: 'PATCH', body: JSON.stringify({ timeZone: value }) });
       me.mutate(() => next);
       return 'Saved.';
-    }, 'Could not save the time zone');
+    }, "Couldn't save time zone");
   }
 
   if (me.error) return <Alert severity="error">{me.error}</Alert>;
@@ -95,7 +95,7 @@ export function AccountSettingsPage() {
                   body: JSON.stringify({ email: next, password: String(form.get('password')) }),
                 });
                 return `Check ${next} for a confirmation link.`;
-              }, 'Could not change the email')
+              }, "Couldn't change email")
               .then((changed) => changed && target.reset());
           }}
         >
@@ -140,7 +140,7 @@ export function AccountSettingsPage() {
               .run(async () => {
                 await auth.changePassword(String(form.get('currentPassword')), String(form.get('newPassword')));
                 return 'Password changed.';
-              }, 'Could not change the password')
+              }, "Couldn't change password")
               .then((changed) => changed && target.reset());
           }}
         >
@@ -165,7 +165,7 @@ export function AccountSettingsPage() {
           </div>
         </form>
       </Section>
-      <Section description="Release emails are sent from 08:00 in this time zone." title="Time zone">
+      <Section description="Release emails are sent from 08:00 in your time zone." title="Time zone">
         <div className="mt-5 flex flex-wrap items-end gap-4">
           <Select
             className="min-w-64"
@@ -198,7 +198,7 @@ export function AccountSettingsPage() {
                 link.click();
                 URL.revokeObjectURL(link.href);
                 return 'Downloaded.';
-              }, 'Could not export your data')
+              }, "Couldn't export your data")
             }
           >
             Download my data

@@ -17,7 +17,7 @@ export function ResendVerification({ email }: { email: string }) {
       });
       setState('sent');
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not send the link'));
+      setError(errorMessage(reason, "Couldn't send link"));
       setState('idle');
     }
   }

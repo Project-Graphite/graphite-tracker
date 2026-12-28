@@ -163,7 +163,7 @@ export class TmdbService {
         filters,
       );
     }
-    throw new NotFoundException('TMDB does not support this category');
+    throw new NotFoundException('TMDB does not support the category');
   }
 
   private async browseCategory(
@@ -215,7 +215,7 @@ export class TmdbService {
       const movieGenre = this.genreId(movieGenres, filters.genre);
       const tvGenre = this.genreId(tvGenres, filters.genre);
       if (filters.genre && !movieGenre && !tvGenre) {
-        throw new BadRequestException('Genre does not match this media category');
+        throw new BadRequestException('Genre does not match the media category');
       }
       const empty = { page, total_pages: 0, total_results: 0, results: [] };
       const [movies, shows] = await Promise.all([
@@ -248,7 +248,7 @@ export class TmdbService {
       ]);
       return this.normalizeAnimeList(movies, shows, section === 'recent');
     }
-    throw new NotFoundException('TMDB does not support this category');
+    throw new NotFoundException('TMDB does not support the category');
   }
 
   async genres(category: CatalogCategory) {
@@ -305,7 +305,7 @@ export class TmdbService {
             };
       return { ...item, attribution: this.descriptor.attribution };
     }
-    throw new NotFoundException('TMDB does not support this category');
+    throw new NotFoundException('TMDB does not support the category');
   }
 
   async releases(category: CatalogCategory, externalId: string): Promise<ReleaseSignal[]> {
@@ -345,7 +345,7 @@ export class TmdbService {
           ]
         : [];
     }
-    throw new NotFoundException('TMDB does not support this category');
+    throw new NotFoundException('TMDB does not support the category');
   }
 
   async recognize(
@@ -662,7 +662,7 @@ export class TmdbService {
   private requiredGenreId(genres: Record<number, string>, name?: string) {
     const id = this.genreId(genres, name);
     if (name && !id) {
-      throw new BadRequestException('Genre does not match this media category');
+      throw new BadRequestException('Genre does not match the media category');
     }
     return id;
   }
@@ -680,7 +680,7 @@ export class TmdbService {
         ? ['popularity.desc', 'vote_average.desc', 'primary_release_date.desc']
         : ['popularity.desc', 'vote_average.desc', 'first_air_date.desc'];
     if (filters.sort && !validSorts.includes(filters.sort)) {
-      throw new BadRequestException('Sort does not match this media category');
+      throw new BadRequestException('Sort does not match the media category');
     }
     const parameters: Record<string, string> = {
       page: String(page),

@@ -91,7 +91,7 @@ export class MangaUpdatesService {
   async details(category: CatalogCategory, externalId: string): Promise<CatalogDetails> {
     const series = await this.series(externalId);
     if (series.type !== (category === 'manhwa' ? 'Manhwa' : 'Manga')) {
-      throw new NotFoundException('MangaUpdates title does not match this category');
+      throw new NotFoundException('MangaUpdates title does not match the category');
     }
     const people = (type: string) =>
       (series.authors ?? []).filter((author) => author.type === type).map(({ name }) => name);
@@ -164,7 +164,7 @@ export class MangaUpdatesService {
   ): Promise<CatalogPage> {
     const orderby = filters.sort ?? order;
     if (orderby && !['list_reading', 'month1_pos', 'rating'].includes(orderby)) {
-      throw new BadRequestException('Sort does not match this media category');
+      throw new BadRequestException('Sort does not match the media category');
     }
     if (filters.status) {
       throw new BadRequestException('MangaUpdates does not filter by status');
@@ -175,7 +175,7 @@ export class MangaUpdatesService {
         )
       : undefined;
     if (filters.genre && !genre) {
-      throw new BadRequestException('Genre does not match this media category');
+      throw new BadRequestException('Genre does not match the media category');
     }
     const response = await this.request<MangaUpdatesSearch>('/series/search', {
       page,

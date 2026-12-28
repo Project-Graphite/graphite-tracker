@@ -60,7 +60,7 @@ function AddToListDialog({
       show({ message: `${item.title} added to your library`, detail: stateLabel(item.category, state) });
       onClose();
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not add this title'));
+      setError(errorMessage(reason, "Couldn't add title"));
       setBusy(false);
     }
   }

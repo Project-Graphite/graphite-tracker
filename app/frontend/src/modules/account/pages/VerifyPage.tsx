@@ -39,7 +39,7 @@ export function VerifyPage() {
     return (
       <section className="form-panel page-enter">
         <p className="eyebrow">Email verified</p>
-        <h1 className="page-title">Your email address is confirmed.</h1>
+        <h1 className="page-title">Email address confirmed</h1>
         {auth.user ? (
           <Button className="mt-7" href="/settings/account" variant="primary">Back to settings</Button>
         ) : (

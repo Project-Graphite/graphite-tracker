@@ -87,7 +87,7 @@ export function RegisterPage() {
       <p className="eyebrow">Start a library</p>
       <h1 className="page-title">Create your account</h1>
       {signUp === 'invite' && (
-        <p className="mt-5 text-muted">Sign-up is by invitation. Use the email address that was invited.</p>
+        <p className="mt-5 text-muted">Invitation only. Use the invited email address.</p>
       )}
       <form className="mt-8 grid gap-5" noValidate onSubmit={submit}>
         <TextField autoComplete="name" label="Display name" maxLength={80} {...form.field('displayName')} />

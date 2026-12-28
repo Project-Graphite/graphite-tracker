@@ -39,7 +39,7 @@ export function ImportPage() {
       });
       navigate(`/import/${batch.id}`);
     } catch (reason) {
-      setError(errorMessage(reason, 'Could not upload the backup'));
+      setError(errorMessage(reason, "Couldn't upload backup"));
       setBusy(false);
     }
   }

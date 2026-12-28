@@ -15,7 +15,7 @@ export class AdminGuard implements CanActivate {
 export class SystemManagerGuard implements CanActivate {
   canActivate(context: ExecutionContext) {
     if (!context.switchToHttp().getRequest<AuthenticatedRequest>().user.isSystemManager) {
-      throw new ForbiddenException('Only the system manager can do this');
+      throw new ForbiddenException('System manager only');
     }
     return true;
   }

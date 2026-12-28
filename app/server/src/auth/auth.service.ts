@@ -37,7 +37,7 @@ function alreadyRegistered(error: unknown) {
 }
 
 function emailUnavailable() {
-  return new ServiceUnavailableException('The email could not be sent. Try again later.');
+  return new ServiceUnavailableException("Couldn't send email. Try again later.");
 }
 
 @Injectable()
@@ -82,7 +82,7 @@ export class AuthService {
       throw new ForbiddenException('Sign-up is closed');
     }
     if (signUp === 'invite' && !this.invitedEmails.has(input.email)) {
-      throw new ForbiddenException('Sign-up is by invitation. Use the email address that was invited.');
+      throw new ForbiddenException('Invitation only. Use the invited email address.');
     }
     const passwordHash = await this.hashPassword(input.password);
     try {
@@ -128,7 +128,7 @@ export class AuthService {
       record.purpose === TokenPurpose.RESET_PASSWORD ||
       record.expiresAt <= new Date()
     ) {
-      throw new UnauthorizedException('This link has expired or was already used. Sign in to get a new one.');
+      throw new UnauthorizedException('Link expired or already used. Sign in to get a new one.');
     }
     try {
       await this.prisma.$transaction([
@@ -160,7 +160,7 @@ export class AuthService {
       throw new UnauthorizedException('Verify your email before signing in');
     }
     if (!user.isActive) {
-      throw new UnauthorizedException('This account was deactivated. Contact an administrator.');
+      throw new UnauthorizedException('Account deactivated. Contact an administrator.');
     }
     return this.issueSession(user);
   }
@@ -241,7 +241,7 @@ export class AuthService {
       record.purpose !== TokenPurpose.RESET_PASSWORD ||
       record.expiresAt <= new Date()
     ) {
-      throw new UnauthorizedException('This reset link is invalid or expired. Request a new link.');
+      throw new UnauthorizedException('Reset link invalid or expired. Request a new link.');
     }
     const now = new Date();
     await this.prisma.$transaction([
@@ -283,7 +283,7 @@ export class AuthService {
   async requestEmailChange(userId: string, email: string, password: string) {
     const user = await this.userWithPassword(userId, password);
     if (email === user.email) {
-      throw new BadRequestException('This is already your email address');
+      throw new BadRequestException('Already your email address');
     }
     if (await this.prisma.user.findUnique({ where: { email }, select: { id: true } })) {
       throw new ConflictException('Email or handle is already registered');
@@ -379,8 +379,8 @@ export class AuthService {
         `Hi ${user.displayName},`,
         '',
         changing
-          ? 'Confirm this address to use it for your Graphite Tracker account:'
-          : 'Confirm this address to finish creating your Graphite Tracker account:',
+          ? 'Confirm the address to use it for your Graphite Tracker account:'
+          : 'Confirm the address to finish creating your Graphite Tracker account:',
         '',
         this.mail.link(`/verify?token=${token}`),
         '',

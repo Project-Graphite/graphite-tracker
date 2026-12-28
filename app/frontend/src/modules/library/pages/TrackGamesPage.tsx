@@ -146,7 +146,7 @@ export function TrackGamesPage() {
         <section className="fade-in mt-10">
           {results.data.stale && (
             <Alert className="mb-5" severity="info">
-              The game source is unavailable. Showing the latest saved results.
+              Game source unavailable. Showing latest saved results.
             </Alert>
           )}
           <div className="mb-6 flex flex-wrap items-baseline justify-between gap-3 border-b border-line pb-4">
