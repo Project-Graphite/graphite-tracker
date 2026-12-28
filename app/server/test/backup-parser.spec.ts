@@ -156,7 +156,7 @@ describe('parseBackup', () => {
       backupManga: [{ title: 'History Only', favorite: false }],
     });
 
-    expect(() => parseBackup(file)).toThrow('no library entries');
+    expect(() => parseBackup(file)).toThrow('No library entries');
   });
 
   it('rejects a backup over the compressed size limit', () => {
@@ -164,12 +164,12 @@ describe('parseBackup', () => {
     file[0] = 0x1f;
     file[1] = 0x8b;
 
-    expect(() => parseBackup(file)).toThrow('larger than 50 MiB');
+    expect(() => parseBackup(file)).toThrow('over 50 MiB');
   });
 
   it('rejects a backup that decompresses past 200 MiB', () => {
     expect(() => parseBackup(gzipSync(Buffer.alloc(201 * 1024 * 1024)))).toThrow(
-      'larger than 200 MiB once decompressed',
+      'over 200 MiB once decompressed',
     );
   });
 
@@ -178,6 +178,6 @@ describe('parseBackup', () => {
       backupManga: Array.from({ length: 10_001 }, (_, index) => ({ title: `Title ${index}` })),
     });
 
-    expect(() => parseBackup(gzipSync(payload))).toThrow('more than 10,000');
+    expect(() => parseBackup(gzipSync(payload))).toThrow('over 10,000');
   });
 });

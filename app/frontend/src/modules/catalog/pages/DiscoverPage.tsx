@@ -46,7 +46,7 @@ function statusOptions(category: DiscoverCategory, section: CatalogSection, sour
       ['planned', 'Planned'],
       ['production', 'In production'],
       ['ended', 'Ended'],
-      ['canceled', 'Canceled'],
+      ['canceled', 'Cancelled'],
       ['pilot', 'Pilot'],
     ];
   }

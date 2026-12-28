@@ -340,7 +340,7 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
         where: { id: batchId },
         data: {
           state: ImportState.FAILED,
-          error: error instanceof Error ? error.message : 'The backup could not be read',
+          error: error instanceof Error ? error.message : "Couldn't read backup",
         },
       });
       return false;
@@ -378,7 +378,7 @@ export class ImportsService implements OnModuleInit, OnModuleDestroy {
           new Error(
             error.code === 'ERR_WORKER_OUT_OF_MEMORY'
               ? 'Backup too large'
-              : 'The backup could not be read',
+              : "Couldn't read backup",
           ),
         );
       });
